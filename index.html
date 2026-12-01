@@ -230,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <div class="head">
       <h2>Últimos artigos científicos publicados</h2>
-      <p>Os 11 artigos de 2026 que levam meu nome, do grupo ResearchTubers e em colaboração com outros grupos de pesquisa. A lista completa, com mais de 100 artigos, está no ORCID e no Lattes.</p>
+      <p>Os artigos mais recentes que levam meu nome, do grupo ResearchTubers e em colaboração com outros grupos de pesquisa. A lista completa, com mais de 100 artigos, está no ORCID e no Lattes.</p>
     </div>
     <div class="arts" id="arts"></div>
     <div class="btns" style="margin-top:24px">
@@ -440,7 +440,7 @@ document.getElementById("shelf").innerHTML=BOLETINS.map(b=>`
   </article>`).join("");
 document.getElementById("arts").innerHTML=ARTIGOS.map(a=>`
   <article class="art">
-    <span class="meta">${esc(a.revista)} · ${esc(a.ano)}</span>
+    <span class="meta">${esc(a.revista)}</span>
     <h3><a href="https://doi.org/${esc(a.doi)}" target="_blank" rel="noopener">${esc(a.titulo)}</a></h3>
     <span class="tag">${esc(a.cultura)}</span>
   </article>`).join("");
