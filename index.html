@@ -73,7 +73,9 @@ p{margin:0 0 .8em}
 .arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:2px solid var(--ink)}
 .art{padding:18px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .art .meta{font-size:14.5px;color:var(--soft)}
-.art h3{font-size:19px;line-height:1.25}
+.art h3{font-size:19px;line-height:1.25;text-wrap:pretty}
+#artigos .head p{max-width:none;flex:1 1 100%}
+.bol h3,.line h3{text-wrap:pretty}
 .art h3 a{color:var(--ink);text-decoration:none}
 .art h3 a:hover{color:var(--link);text-decoration:underline}
 .art .tag{margin-top:2px}
