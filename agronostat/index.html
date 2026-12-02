@@ -233,7 +233,7 @@ body.cad-aberto{overflow:hidden}
 <header class="topo">
   <a class="marca" href="#" aria-label="AgronoStat, início">
     <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="9" fill="#2f6b3f"/><rect x="8" y="24" width="6" height="11" rx="1" fill="#dcebd3"/><rect x="18" y="18" width="6" height="17" rx="1" fill="#dcebd3"/><rect x="28" y="27" width="6" height="8" rx="1" fill="#dcebd3"/><path d="M21 18c0-6 3-9 9-10-0.5 6-3.5 9-9 10z" fill="#e0a64f"/><path d="M21 17c-0.5-4.5-3-7-7.5-7.5 0.3 4.6 2.8 7.1 7.5 7.5z" fill="#9fd08a"/></svg>
-    <b>AgronoStat</b><span class="beta">versão beta</span>
+    <b>AgronoStat</b><span class="beta">1.0-beta</span>
   </a>
   <p>Análise de experimentos em produção vegetal. Digite ou cole os dados, escolha a análise e receba as tabelas prontas.</p>
   <button class="lnk" id="btCadastro" type="button">Meu cadastro</button>
@@ -253,7 +253,7 @@ body.cad-aberto{overflow:hidden}
             <ul>
               <li><b>Digitando</b>: Enter desce para a próxima célula e as setas andam pela planilha.</li>
               <li><b>Colando só os números</b>: copie os valores no Excel e cole com Ctrl+V na primeira célula de valores. Se o bloco for maior, a planilha cresce.</li>
-              <li><b>Colando a tabela inteira</b>, com nomes e títulos: cole na célula do primeiro tratamento. O programa ajusta a estrutura sozinho.</li>
+              <li><b>Colando a tabela inteira</b>, com nomes e títulos: cole na célula do primeiro tratamento. O programa ajusta as dimensões, mas preserva o delineamento e o número de fatores escolhidos. Confira o cabeçalho e a escala dos valores.</li>
               <li><b>Importando o arquivo</b> (.xlsx, .xls, .ods, .csv ou .txt) pelo botão Importar arquivo.</li>
             </ul></li>
           <li>Valores inválidos ficam em vermelho, e a mensagem abaixo da planilha diz se está tudo pronto. Desfazer (ou Ctrl+Z) volta a última alteração.</li>
@@ -263,7 +263,7 @@ body.cad-aberto{overflow:hidden}
         <h3>O que o programa calcula</h3>
         <ul>
           <li><b>Análise de variância</b>: DIC (aceita repetições desiguais), DBC, quadrado latino, fatoriais com 2 ou 3 fatores em DIC ou DBC e parcelas subdivididas em DIC ou DBC, com desdobramento das interações.</li>
-          <li><b>Testes de médias</b>: comparações múltiplas por Tukey (Tukey-Kramer com repetições desiguais), Duncan, Student-Newman-Keuls, Fisher LSD, t de Bonferroni e Dunnett (cada tratamento contra a testemunha escolhida, bilateral ou unilateral, com intervalos de confiança simultâneos, em experimentos de um fator); agrupamento por Scott-Knott. Os métodos não são equivalentes: Tukey, Bonferroni e Dunnett controlam a taxa de erro do conjunto de comparações; SNK, Duncan e LSD são progressivamente mais liberais; Scott-Knott forma grupos sem sobreposição. Nas parcelas subdivididas, a comparação da parcela dentro da subparcela usa o erro combinado com graus de liberdade de Satterthwaite.</li>
+          <li><b>Testes de médias</b>: comparações múltiplas por Tukey (Tukey-Kramer com repetições desiguais), Duncan, Student-Newman-Keuls, Fisher LSD protegido ou não protegido, t de Bonferroni e Dunnett (cada tratamento contra a testemunha escolhida, bilateral ou unilateral, com intervalos de confiança simultâneos, em experimentos de um fator); agrupamento por Scott-Knott. Os métodos não são equivalentes: Tukey, Bonferroni e Dunnett controlam a taxa de erro do conjunto de comparações; SNK, Duncan e LSD são progressivamente mais liberais; Scott-Knott forma grupos sem sobreposição. Nas parcelas subdivididas, a comparação da parcela dentro da subparcela usa o erro combinado com graus de liberdade de Satterthwaite.</li>
           <li><b>Regressão polinomial</b> (linear, quadrática e cúbica) para fatores que você declara quantitativos, inclusive dentro dos níveis de outro fator quando há interação, com falta de ajuste, coeficientes com intervalos de confiança e pontos estacionários. O modelo sugerido é só uma sugestão: você escolhe o modelo apresentado.</li>
           <li><b>Pressupostos</b>: normalidade dos resíduos (Shapiro-Wilk), homogeneidade (Bartlett e Levene pela mediana), gráfico Q-Q e de resíduos versus ajustados, e tabela de observações com resíduo discrepante (padronizado, studentizado e distância de Cook). Nenhum dado é excluído automaticamente.</li>
           <li><b>Transformações</b>: √x, √(x + 0,5), √(x + 1), log₁₀(x), log₁₀(x + 1), arcsen √(x/100) para porcentagens e arcsen √x para proporções (em graus). Os dados originais são preservados e o relatório indica a escala de cada resultado.</li>
@@ -271,12 +271,12 @@ body.cad-aberto{overflow:hidden}
           <li><b>Outros testes</b>: estatística descritiva com Shapiro-Wilk e Lilliefors; teste t (independente, com Welch como padrão; pareado; uma amostra), com intervalos coerentes com a hipótese escolhida; qui-quadrado de independência (com Yates e Fisher) e de aderência; correlação de Pearson e Spearman com ajustes de Holm e Benjamini-Hochberg; regressão com X e Y; Kruskal-Wallis com Dunn (Holm ou Bonferroni), Mann-Whitney, Wilcoxon pareado e Friedman, com medidas de tamanho de efeito.</li>
         </ul>
         <h3>Precisão</h3>
-        <p>As probabilidades usam algoritmos de referência (os mesmos do R para a distribuição da amplitude estudentizada e para o Shapiro-Wilk). As somas de quadrados são calculadas com os dados centralizados, para não perder precisão com números grandes. Os resultados são conferidos por uma bateria automática de testes contra as bibliotecas científicas SciPy, statsmodels e scikit-learn. Cada relatório traz a versão do programa, a data e o nível de significância usado.</p>
+        <p>As probabilidades usam algoritmos de referência (os mesmos do R para a distribuição da amplitude estudentizada e para o Shapiro-Wilk). As somas de quadrados são calculadas com os dados centralizados. Se a variação residual não superar o piso de precisão N × (8 ε × máx |y|)², o teste é bloqueado; ε é a precisão de máquina. Com valores próximos de 15 algarismos significativos e diferenças muito pequenas, o teste pode ser recusado mesmo quando há variação real. Os resultados são conferidos por uma bateria automática de testes contra as bibliotecas científicas SciPy, statsmodels e scikit-learn. Cada relatório traz a versão do programa, a data e o nível de significância usado.</p><p>Em testes de postos, configurações totalmente empatadas sem variância de postos são recusadas. No qui-quadrado, as frequências observadas devem ser contagens inteiras; na aderência, preencha todos os esperados ou deixe toda a coluna vazia para testar proporções iguais.</p>
         <h3>Como ler os números</h3>
         <p>Por padrão, o programa detecta se a vírgula ou o ponto é o separador decimal. Quando um número como 2.345 pode ser lido de dois jeitos, ou quando a planilha mistura os dois padrões, o cálculo fica bloqueado até você escolher o padrão. Células vazias e NA são dados ausentes; zero é zero; textos que não são números aparecem em vermelho e não são convertidos em ausentes.</p>
         <h3>Limites</h3>
         <ul>
-          <li>Fatoriais, DBC, DQL e parcelas subdivididas exigem dados completos e balanceados. Com parcelas perdidas é necessário um modelo linear geral ou misto, que esta versão ainda não faz. Não substitua a parcela perdida por uma média ou estimativa para rodar a ANOVA como se o valor tivesse sido observado: isso altera a variância residual, os graus de liberdade e a significância. O DIC com um fator aceita repetições desiguais.</li>
+          <li>Fatoriais, DBC, DQL e parcelas subdivididas exigem dados completos e balanceados. Com parcelas perdidas é necessário um modelo linear geral ou misto, que esta versão ainda não faz. Não substitua a parcela perdida por uma média ou estimativa para rodar a ANOVA como se o valor tivesse sido observado: isso altera a variância residual, os graus de liberdade e a significância. O DIC com um fator aceita repetições desiguais. Inclua os cabeçalhos de todos os blocos ou repetições, inclusive os inteiramente ausentes.</li>
           <li>Subamostras (várias plantas avaliadas na mesma parcela) não são repetições: use a média da parcela. Avaliações sucessivas nas mesmas parcelas exigem modelos de medidas repetidas, não um fatorial comum com o tempo como fator.</li>
           <li>Ainda não há fatorial com tratamento adicional, parcelas sub-subdivididas nem análise conjunta de experimentos. O Dunnett está disponível para experimentos de um fator e para médias prontas. Esta é uma versão beta: novas análises só entram depois de validadas.</li>
         </ul>
@@ -304,6 +304,7 @@ body.cad-aberto{overflow:hidden}
           <div class="status" id="status" role="status"></div>
           <div class="aviso-ponto" id="avisoPonto" hidden></div>
           <div class="formato-num"><label for="selSep">Números:</label><select id="selSep"><option value="auto">detectar o separador decimal</option><option value="virgula">vírgula decimal (1.234,56)</option><option value="ponto">ponto decimal (1,234.56)</option></select></div>
+          <div class="formato-num"><label for="selEscala">Escala dos valores:</label><select id="selEscala"><option value="numerica">Numérica (sem símbolo %)</option><option value="percentual">Porcentagem (0 a 100)</option><option value="proporcao">Proporção (0 a 1)</option></select><small>Para valores com %, confirme a escala; em módulos com várias variáveis, use uma escala comum ou normalize os dados antes.</small></div>
         </div>
         <div class="cartao">
           <div class="barra"><h3>Opções</h3></div>
@@ -319,6 +320,7 @@ body.cad-aberto{overflow:hidden}
         <h2>Relatório</h2>
         <button class="bt prim" type="button" id="btCopiar">Copiar relatório</button>
         <button class="bt" type="button" id="btBaixarRel">Baixar relatório</button>
+        <button class="bt" type="button" id="btResiduos" hidden>Exportar resíduos (CSV)</button>
         <button class="bt" type="button" id="btImprimir">Imprimir ou salvar PDF</button>
         <button class="bt" type="button" id="btTopo">Alterar dados</button>
       </div>
@@ -578,15 +580,20 @@ function ptukey(q, cc, df, rr = 1) {
   const alegq = [0.271524594117540948517805724560e-1, 0.622535239386478928628438369944e-1, 0.951585116824927848099251076022e-1,
     0.124628971255533872052476282192, 0.149595988816576732081501730547, 0.169156519395002538189312079030,
     0.182603415044923588866763667969, 0.189450610455068496285396723208];
+  // k = 2 (uma amostra de amplitude) é exatamente |t|·√2: usa a distribuição t
+  if (cc === 2 && rr === 1) return 1 - ptTwo(q / Math.SQRT2, df);
   if (df > dlarg) return wprob(q, rr, cc);
   const f2 = df * 0.5;
   let f2lf = f2 * Math.log(df) - df * Math.LN2 - lgamma(f2);
   const f21 = f2 - 1.0, ff4 = df * 0.25;
   let ulen;
-  if (df <= dhaf) ulen = 1; else if (df <= dquar) ulen = 0.5; else if (df <= deigh) ulen = 0.25; else ulen = 0.125;
+  // gl ≤ 10: passo menor e mais intervalos. Com o passo 1 do algoritmo do R, o erro chegava a 2% em
+  // qtukey(0,95; 100; 2) e no p com gl = 2 (conferido contra scipy.stats.studentized_range)
+  if (df <= 10) ulen = 0.125; else if (df <= dhaf) ulen = 1; else if (df <= dquar) ulen = 0.5; else if (df <= deigh) ulen = 0.25; else ulen = 0.125;
   f2lf += Math.log(ulen);
   let ans = 0, otsum = 0;
-  for (let i = 1; i <= 50; i++) {
+  const maxIter = df <= 10 ? 1000 : 50;
+  for (let i = 1; i <= maxIter; i++) {
     otsum = 0;
     const twa1 = (2 * i - 1) * ulen;
     for (let jj = 1; jj <= nlegq; jj++) {
@@ -612,7 +619,13 @@ function ptukey(q, cc, df, rr = 1) {
   return ans > 1 ? 1 : ans;
 }
 // cauda superior da amplitude estudentizada (como ptukey(..., lower.tail = FALSE) do R)
-function ptukeyUpper(q, cc, df) { return Math.max(0, 1 - ptukey(q, cc, df)); }
+function ptukeyUpper(q, cc, df) {
+  if (Number.isNaN(q) || !(df > 0) || !(cc >= 2)) return NaN;
+  if (q <= 0) return 1;
+  // Não subtrair uma CDF arredondada a 1 quando há solução exata pela t.
+  if (cc === 2) return ptTwo(q / Math.SQRT2, df);
+  return Math.max(0, 1 - ptukey(q, cc, df));
+}
 const _qtukeyCache = new Map();
 function qtukey(p, k, df) {
   const key = p + '|' + k + '|' + df;
@@ -625,7 +638,11 @@ function qtukey(p, k, df) {
 // soma compensada (Neumaier): evita perda de precisão em somas longas ou de grande magnitude
 const sum = a => { let s = 0, c = 0; for (const v of a) { const t = s + v; if (Math.abs(s) >= Math.abs(v)) c += (s - t) + v; else c += (v - t) + s; s = t; } return s + c; };
 const mean = a => sum(a) / a.length;
-function variance(a) { const m = mean(a); let s = 0; for (const v of a) s += (v - m) * (v - m); return s / (a.length - 1); }
+function variance(a) {
+  if (a.length < 2) return NaN;
+  const d = a.map(v => v - a[0]), m = mean(d);
+  return sum(d.map(v => (v - m) ** 2)) / (a.length - 1);
+}
 function median(a) { const s = [...a].sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
 const prod = a => a.reduce((x, y) => x * y, 1);
 function quantileType7(a, p) { const s = [...a].sort((x, y) => x - y); const h = (s.length - 1) * p, lo = Math.floor(h); return s[lo] + (h - lo) * ((s[lo + 1] ?? s[lo]) - s[lo]); }
@@ -652,7 +669,7 @@ function shapiroWilk(xs) {
   if (n < 3) return { W: NaN, p: NaN, n, erro: 'n < 3' };
   if (n > 5000) return { W: NaN, p: NaN, n, erro: 'n > 5000' };
   const range = x[n - 1] - x[0];
-  if (range < 1e-19) return { W: NaN, p: NaN, n, erro: 'valores todos iguais' };
+  if (!(range > 0) || !Number.isFinite(range)) return { W: NaN, p: NaN, n, erro: 'valores todos iguais ou amplitude não representável' };
   const nn2 = Math.floor(n / 2);
   const a = new Array(nn2 + 1);
   const poly = (cc, xx) => { let ret = cc[0]; if (cc.length > 1) { let p = xx * cc[cc.length - 1]; for (let j = cc.length - 2; j > 0; j--) p = (p + cc[j]) * xx; ret += p; } return ret; };
@@ -684,7 +701,7 @@ function shapiroWilk(xs) {
   // vetor completo de coeficientes (antissimétrico) e W como correlação ao quadrado
   const A = new Array(n).fill(0);
   for (let i = 1; i <= nn2; i++) { A[n - i] = a[i]; A[i - 1] = -a[i]; }
-  const xr = x.map(v => v / range);
+  const xr = x.map(v => (v - x[0]) / range);
   const mA = mean(A), mx = mean(xr);
   let ssa = 0, ssx = 0, sax = 0;
   for (let i = 0; i < n; i++) { const u = A[i] - mA, v = xr[i] - mx; ssa += u * u; ssx += v * v; sax += u * v; }
@@ -713,10 +730,12 @@ function lilliefors(xs) {
   const x = xs.filter(Number.isFinite).sort((a, b) => a - b);
   const n = x.length;
   if (n < 5) return { D: NaN, p: NaN, n, erro: 'n < 5' };
-  const m = mean(x), sd = Math.sqrt(variance(x));
+  const amplitude = x[n - 1] - x[0];
+  if (!(amplitude > 0) || !Number.isFinite(amplitude)) return { D: NaN, p: NaN, n, erro: 'valores todos iguais ou amplitude não representável' };
+  const z = x.map(v => (v - x[0]) / amplitude), m = mean(z), sd = Math.sqrt(variance(z));
   let Dp = 0, Dm = 0;
   for (let i = 0; i < n; i++) {
-    const p = pnorm((x[i] - m) / sd);
+    const p = pnorm((z[i] - m) / sd);
     Dp = Math.max(Dp, (i + 1) / n - p);
     Dm = Math.max(Dm, p - i / n);
   }
@@ -768,6 +787,8 @@ function oneWayF(groups) {
 function letrasDeSignificancia(means, sig) {
   const k = means.length;
   const order = means.map((m, i) => i).sort((i, j) => means[j] - means[i]);
+  const rapido = letrasIntervalares(order, sig);
+  if (rapido) return rapido;
   let cols = [new Set(order)];
   for (let a = 0; a < k; a++) for (let b = a + 1; b < k; b++) {
     const i = order[a], j = order[b];
@@ -804,6 +825,30 @@ function letrasDeSignificancia(means, sig) {
   cols.forEach((c, ci) => { for (const t of c) letras[t] += nomeLetra(ci); });
   return letras;
 }
+// Caminho rápido (método das linhas). Com as médias em ordem decrescente, se as médias que não diferem de cada
+// uma formam um bloco contíguo que a contém, e os limites desses blocos não recuam ao descer na ordem (caso usual
+// de Tukey, Duncan, SNK, LSD e Bonferroni com repetições iguais), os grupos de letras são exatamente os intervalos
+// maximais sem par significativo. Custo O(k²); o algoritmo de inserção e absorção levava 7 s com 300 tratamentos.
+// Se a condição não vale (por exemplo, Tukey-Kramer com repetições muito desiguais), devolve null.
+function letrasIntervalares(order, sig) {
+  const k = order.length, lo = new Array(k), hi = new Array(k);
+  for (let p = 0; p < k; p++) {
+    let a = p, b = p;
+    while (a > 0 && !sig[order[p]][order[a - 1]]) a--;
+    while (b < k - 1 && !sig[order[p]][order[b + 1]]) b++;
+    for (let q = 0; q < k; q++) if ((q < a || q > b) && !sig[order[p]][order[q]]) return null; // não contíguo
+    lo[p] = a; hi[p] = b;
+    if (p > 0 && (lo[p] < lo[p - 1] || hi[p] < hi[p - 1])) return null; // limites recuam
+  }
+  const letras = new Array(k).fill('');
+  let ci = 0;
+  for (let a = 0; a < k; a++) {
+    if (a > 0 && hi[a] === hi[a - 1]) continue; // contido no intervalo anterior
+    for (let q = a; q <= hi[a]; q++) letras[order[q]] += nomeLetra(ci);
+    ci++;
+  }
+  return letras;
+}
 // nome da letra de ordem c: a–z, depois a′–z′, a″–z″, a‴–z‴, a⁗... (cada letra termina antes da próxima: sem ambiguidade)
 function nomeLetra(c) {
   const alfabeto = 'abcdefghijklmnopqrstuvwxyz', linhas = ['', '′', '″', '‴'];
@@ -812,7 +857,7 @@ function nomeLetra(c) {
 }
 
 const METODOS = {
-  tukey: 'Tukey', duncan: 'Duncan', snk: 'Student-Newman-Keuls (SNK)', t: 'Fisher LSD (t)',
+  tukey: 'Tukey', duncan: 'Duncan', snk: 'Student-Newman-Keuls (SNK)', t: 'Fisher LSD (t)', lsd_protegido: 'Fisher LSD protegido',
   bonferroni: 't de Bonferroni', scottknott: 'Scott-Knott', dunnett: 'Dunnett'
 };
 // o que cada procedimento controla (exibido nos rodapés)
@@ -821,6 +866,7 @@ const METODOS_NOTA = {
   duncan: 'Duncan não controla a taxa de erro do conjunto de comparações: é mais liberal que Tukey e SNK.',
   snk: 'SNK controla o erro apenas para cada amplitude testada, não para o conjunto: é intermediário entre Duncan e Tukey.',
   t: 'Fisher LSD não protegido: não controla a taxa de erro do conjunto de comparações (não equivale a Tukey). Use-o apenas quando o F de tratamentos for significativo (LSD protegido).',
+  lsd_protegido: 'Fisher LSD protegido: exige F significativo para a família de médias; não garante controle forte do erro familiar em geral com mais de três tratamentos.',
   bonferroni: 'Bonferroni controla a taxa de erro do conjunto dividindo α pelo número de comparações; é conservador.',
   scottknott: 'Scott-Knott é um método de agrupamento: forma grupos sem sobreposição, não é um teste de todos os pares.',
   dunnett: 'Dunnett controla a taxa de erro do conjunto apenas nas comparações de cada tratamento com a testemunha.'
@@ -848,6 +894,16 @@ function compararMedias(items, QM, gl, alpha, metodo, extra = {}) {
     res.letras = new Array(k).fill('-'); res.sig = sig; res.pares = [];
     return res;
   }
+  if (metodo === 'lsd_protegido') {
+    const base = m[0], nn = sum(n), mm = sum(m.map((v,i) => n[i]*(v-base)))/nn;
+    const sq = sum(m.map((v,i) => n[i]*((v-base)-mm)**2));
+    const pGlobal = k > 1 ? pfUpper(sq/(k-1)/QM, k-1, gl) : NaN;
+    res.pGlobal = pGlobal;
+    if (!(pGlobal < alpha)) {
+      res.naoCalculado = 'teste F da família não significativo';
+      res.letras = new Array(k).fill('-'); res.sig = sig; res.pares = []; return res;
+    }
+  }
   const se2 = (i, j) => QM / 2 * (1 / n[i] + 1 / n[j]); // variância "meia" usada com q
   if (k < 2) { res.letras = ['a']; res.sig = sig; return res; }
   if (metodo === 'tukey') {
@@ -859,10 +915,10 @@ function compararMedias(items, QM, gl, alpha, metodo, extra = {}) {
       const d = Math.abs(m[i] - m[j]);
       const crit = q * Math.sqrt(se2(i, j));
       sig[i][j] = sig[j][i] = d > crit;
-      const p = ptukeyUpper(d / Math.sqrt(se2(i, j)), k, gl);
+      const p = extra.pares === false ? NaN : ptukeyUpper(d / Math.sqrt(se2(i, j)), k, gl);
       res.pares.push({ i, j, dif: m[i] - m[j], crit, p, sig: d > crit });
     }
-  } else if (metodo === 't' || metodo === 'bonferroni') {
+  } else if (metodo === 't' || metodo === 'lsd_protegido' || metodo === 'bonferroni') {
     const npar = k * (k - 1) / 2;
     const a2 = metodo === 'bonferroni' ? alpha / npar : alpha;
     const t = qtTwo(a2, gl);
@@ -1000,11 +1056,12 @@ function invertMatrix(A) {
 function polyFitW(x, y, w, deg) {
   const xs = mean(x), sx = Math.max(...x.map(v => Math.abs(v - xs))) || 1;
   const z = x.map(v => (v - xs) / sx);
+  const y0 = y[0], yc = y.map(v => v-y0);
   const p = deg + 1;
   const XtX = Array.from({ length: p }, () => new Array(p).fill(0)), Xty = new Array(p).fill(0);
   for (let i = 0; i < x.length; i++) {
     const row = []; for (let j = 0; j < p; j++) row.push(z[i] ** j);
-    for (let a = 0; a < p; a++) { Xty[a] += w[i] * row[a] * y[i]; for (let b = 0; b < p; b++) XtX[a][b] += w[i] * row[a] * row[b]; }
+    for (let a = 0; a < p; a++) { Xty[a] += w[i] * row[a] * yc[i]; for (let b = 0; b < p; b++) XtX[a][b] += w[i] * row[a] * row[b]; }
   }
   const bz = solveLinear(XtX, Xty);
   // matriz T que converte coeficientes de z para x: coef = T·bz
@@ -1012,7 +1069,10 @@ function polyFitW(x, y, w, deg) {
   const T = Array.from({ length: p }, () => new Array(p).fill(0));
   for (let j = 0; j < p; j++) for (let i = 0; i <= j; i++) T[i][j] = binom(j, i) * (-xs) ** (j - i) / sx ** j;
   const coef = T.map(row => sum(row.map((t, j) => t * bz[j])));
-  const fitted = z.map(zz => bz.reduce((s, b, j) => s + b * zz ** j, 0));
+  const fitC = z.map(zz => bz.reduce((s, b, j) => s + b * zz ** j, 0));
+  coef[0] += y0;
+  const fitted = fitC.map(v=>v+y0);
+  const resid = yc.map((v,i)=>v-fitC[i]);
   // (X'WX)⁻¹ na escala de x = T (Z'WZ)⁻¹ Tᵗ
   let inv = null;
   try {
@@ -1021,7 +1081,7 @@ function polyFitW(x, y, w, deg) {
       let s2 = 0; for (let u = 0; u < p; u++) for (let v = 0; v < p; v++) s2 += T[a][u] * iz[u][v] * T[b][v]; return s2;
     }));
   } catch (e) { inv = null; }
-  return { coef, fitted, inv };
+  return { coef, fitted, inv, resid };
 }
 const evalPoly = (coef, x) => coef.reduce((s, c, j) => s + c * x ** j, 0);
 // pontos estacionários (derivada primeira = 0) classificados pela derivada segunda
@@ -1121,7 +1181,12 @@ function agrupar(obs, idxs, extra) {
   return mp;
 }
 // SQ entre grupos com dados centralizados: Σ(T²/n) − (ΣT)²/N, sem subtrair números grandes
-const SQde = mp => { let s = 0, T = 0, N = 0; for (const e of mp.values()) { s += e.sc * e.sc / e.n; T += e.sc; N += e.n; } return s - T * T / N; };
+const SQde = mp => {
+  const g=[...mp.values()]; if(!g.length) return 0;
+  const base=g[0].sc/g[0].n, d=g.map(e=>e.sc/e.n-base);
+  const mu=sum(d.map((v,i)=>v*g[i].n))/sum(g.map(e=>e.n));
+  return sum(d.map((v,i)=>g[i].n*(v-mu)**2));
+};
 const letraFator = i => 'ABC'[i];
 function bitsDe(mask, k) { const r = []; for (let i = 0; i < k; i++) if (mask & (1 << i)) r.push(i); return r; }
 const popcount = m => { let c = 0; while (m) { c += m & 1; m >>= 1; } return c; };
@@ -1129,15 +1194,19 @@ const popcount = m => { let c = 0; while (m) { c += m & 1; m >>= 1; } return c; 
 // centraliza y em torno da média geral (média calculada em duas passagens) e define a escala numérica do problema
 function centralizar(obs) {
   const N = obs.length;
-  let m = sum(obs.map(o => o.y)) / N;
-  m += sum(obs.map(o => o.y - m)) / N; // refinamento
-  for (const o of obs) o.yc = o.y - m;
+  const base=obs[0].y;
+  const desloc=mean(obs.map(o=>o.y-base));
+  const m=base+desloc;
+  for (const o of obs) o.yc=(o.y-base)-desloc;
   const maxAbs = Math.max(...obs.map(o => Math.abs(o.y)));
   const SQtot = sum(obs.map(o => o.yc * o.yc));
   // tolerância: erro de arredondamento esperado nas somas de quadrados, considerando a magnitude
   // dos dados (precisão representável) e a variação total — não só a média geral
   const tol = Math.max(1e-10 * SQtot, N * (64 * Number.EPSILON * maxAbs) ** 2);
-  return { media: m, SQtot, tol, maxAbs };
+  // piso de precisão para o erro residual: abaixo dele, a variação residual é indistinguível do arredondamento
+  // dos próprios dados (espaçamento representável perto de max|y|). Não depende da SQ total nem da média.
+  const piso = N * (8 * Number.EPSILON * maxAbs) ** 2;
+  return { media: m, SQtot, tol, maxAbs, piso };
 }
 // SQ calculada por diferença: tolera resíduos de arredondamento, mas interrompe se a inconsistência for real
 function sqLimpa(v, tol, nome) {
@@ -1146,7 +1215,28 @@ function sqLimpa(v, tol, nome) {
   throw new StatError(`Inconsistência numérica: a soma de quadrados de ${nome} ficou negativa (${v.toExponential(3)}). Os dados podem ter estrutura incompatível com o delineamento informado.`);
 }
 // o erro só é válido se houver GL e variação residual acima do ruído numérico
-function erroValido(sq, gl, tol) { return gl > 0 && sq > tol; }
+function erroValido(sq, gl, piso = 0) { return gl > 0 && Number.isFinite(sq) && sq > piso && sq / gl > 0; }
+// Remove a média dentro de grupos usando diferenças a uma observação do próprio grupo.
+// Em delineamentos ortogonais balanceados, as projeções sucessivas comutam.
+function retirarMedia(v, chaves) {
+  const grupos = new Map();
+  chaves.forEach((k,i) => { if (!grupos.has(k)) grupos.set(k,[]); grupos.get(k).push(i); });
+  const out = new Array(v.length);
+  for (const ids of grupos.values()) {
+    const base = v[ids[0]], d = ids.map(i => v[i] - base), md = sum(d)/ids.length;
+    ids.forEach((i,j) => { out[i] = d[j] - md; });
+  }
+  return out;
+}
+const sqDireta = v => sum(v.map(x => x*x));
+function sqEfeito(obs, idxs) {
+  const grupos = [...agrupar(obs,idxs).values()];
+  if (idxs.length === 1) return SQde(agrupar(obs,idxs));
+  let v = grupos.map(g => g.sc/g.n);
+  // Nos fatoriais balanceados, todos os grupos marginais têm o mesmo peso.
+  for(let j=0;j<idxs.length;j++) v=retirarMedia(v,grupos.map(g=>g.lv.filter((_,i)=>i!==j).join(',')));
+  return sum(v.map((x,i)=>grupos[i].n*x*x));
+}
 function conferirDecomposicao(partes, SQtot, tol) {
   const s = sum(partes);
   if (Math.abs(s - SQtot) > Math.max(tol * 10, 1e-9 * SQtot)) throw new StatError('Inconsistência numérica: as somas de quadrados dos componentes não reproduzem a soma de quadrados total.');
@@ -1169,8 +1259,7 @@ function anovaFatorial(fatores, obs, delineamento) {
   const SQeff = {}, glEff = {};
   for (const m of masks) {
     const idxs = bitsDe(m, k);
-    let s = SQde(agrupar(obs, idxs));
-    for (const sub of masks) if (sub !== m && (sub & m) === sub) s -= SQeff[sub];
+    const s = sqEfeito(obs,idxs);
     SQeff[m] = sqLimpa(s, tol, idxs.map(letraFator).join(' x '));
     glEff[m] = prod(idxs.map(i => fatores[i].niveis.length - 1));
   }
@@ -1185,9 +1274,11 @@ function anovaFatorial(fatores, obs, delineamento) {
   }
   const glRes = N - 1 - glTrat - glBloco;
   if (glRes <= 0) throw new StatError('Sem graus de liberdade para o resíduo: não é possível estimar o erro experimental. Confira o número de repetições.');
-  const SQres = sqLimpa(SQtot - SQtrat - SQbloco, tol, 'resíduo');
+  let resDireto = retirarMedia(obs.map(o => o.y), obs.map(o => o.lv.join(',')));
+  if (delineamento === 'DBC') resDireto = retirarMedia(resDireto, obs.map(o => o.rep));
+  const SQres = sqDireta(resDireto);
   conferirDecomposicao([SQtrat, SQbloco, SQres], SQtot, tol);
-  const valido = erroValido(SQres, glRes, tol);
+  const valido = erroValido(SQres, glRes, cz.piso);
   const QMres = valido ? SQres / glRes : 0;
   const linhas = [];
   if (delineamento === 'DBC') linhas.push(linhaF('Blocos', glBloco, SQbloco, QMres, glRes));
@@ -1209,7 +1300,7 @@ function anovaFatorial(fatores, obs, delineamento) {
   obs.forEach(o => {
     const c = cel.get(keyCel(o));
     const aj = c.s / c.n + (blocoMedia ? blocoMedia.get(String(o.rep)) - mediaGeral : 0);
-    ajustados.push(aj); residuos.push(o.y - aj);
+    ajustados.push(o.y - resDireto[residuos.length]); residuos.push(resDireto[residuos.length]);
     hat.push(blocoMedia ? 1 / c.n + 1 / nBlocos - 1 / N : 1 / c.n);
   });
   const grupos = new Map();
@@ -1258,9 +1349,12 @@ function anovaDQL(fatores, obs) {
   const ml = agrupar(obs, [], o => 'L' + o.linha), mc = agrupar(obs, [], o => 'C' + o.coluna), mt = agrupar(obs, [0]);
   const SQl = sqLimpa(SQde(ml), tol, 'linhas'), SQc = sqLimpa(SQde(mc), tol, 'colunas'), SQt = sqLimpa(SQde(mt), tol, 'tratamentos');
   const glRes = (t - 1) * (t - 2);
-  const SQres = sqLimpa(SQtot - SQl - SQc - SQt, tol, 'resíduo');
+  let resDireto = retirarMedia(obs.map(o => o.y), obs.map(o => o.lv[0]));
+  resDireto = retirarMedia(resDireto, obs.map(o => o.linha));
+  resDireto = retirarMedia(resDireto, obs.map(o => o.coluna));
+  const SQres = sqDireta(resDireto);
   conferirDecomposicao([SQl, SQc, SQt, SQres], SQtot, tol);
-  const valido = erroValido(SQres, glRes, tol);
+  const valido = erroValido(SQres, glRes, cz.piso);
   const QMres = valido ? SQres / glRes : 0;
   const lt = linhaF('Tratamentos', t - 1, SQt, QMres, glRes); lt.mask = 1;
   const linhas = [linhaF('Linhas', t - 1, SQl, QMres, glRes), linhaF('Colunas', t - 1, SQc, QMres, glRes), lt];
@@ -1269,7 +1363,7 @@ function anovaDQL(fatores, obs) {
   obs.forEach(o => {
     const a = ml.get('|L' + o.linha), b = mc.get('|C' + o.coluna), c = mt.get(String(o.lv[0]));
     const aj = a.s / a.n + b.s / b.n + c.s / c.n - 2 * mg;
-    ajustados.push(aj); residuos.push(o.y - aj);
+    ajustados.push(o.y - resDireto[residuos.length]); residuos.push(resDireto[residuos.length]);
   });
   const grupos = new Map();
   obs.forEach((o, i) => { const kk = o.lv[0]; if (!grupos.has(kk)) grupos.set(kk, []); grupos.get(kk).push(residuos[i]); });
@@ -1286,18 +1380,27 @@ function anovaSubdividida(fatores, obs, delineamento) {
   const N = obs.length, a = fatores[0].niveis.length, b = fatores[1].niveis.length, r = N / (a * b);
   const cz = centralizar(obs), SQtot = cz.SQtot, tol = cz.tol;
   const SQA = sqLimpa(SQde(agrupar(obs, [0])), tol, 'A'), SQB = sqLimpa(SQde(agrupar(obs, [1])), tol, 'B');
-  const SQAB = sqLimpa(SQde(agrupar(obs, [0, 1])) - SQA - SQB, tol, 'A x B');
+  const SQAB = sqLimpa(sqEfeito(obs,[0,1]), tol, 'A x B');
   const SQparc = SQde(agrupar(obs, [0], o => o.rep));
   let SQbloco = 0, glBloco = 0;
   if (delineamento === 'DBC') { SQbloco = sqLimpa(SQde(agrupar(obs, [], o => o.rep)), tol, 'blocos'); glBloco = r - 1; }
-  const SQea = sqLimpa(SQparc - SQA - SQbloco, tol, 'erro (a)');
+  const chPar = obs.map(o => o.lv[0] + '|' + o.rep);
+  const dentroCel = retirarMedia(obs.map(o => o.y), obs.map(o => o.lv.join(',')));
+  const parGrupos = new Map();
+  chPar.forEach((k,i) => { if (!parGrupos.has(k)) parGrupos.set(k,[]); parGrupos.get(k).push(i); });
+  const mediaPar = new Map([...parGrupos].map(([k,ids]) => [k,mean(ids.map(i => dentroCel[i]))]));
+  // Cada média de parcela é repetida b vezes nesta representação.
+  let resPar = chPar.map(k => mediaPar.get(k));
+  if (delineamento === 'DBC') resPar = retirarMedia(resPar, obs.map(o => o.rep));
+  const SQea = sqDireta(resPar);
   const glA = a - 1, glEa = delineamento === 'DBC' ? (a - 1) * (r - 1) : a * (r - 1);
   const glB = b - 1, glAB = (a - 1) * (b - 1), glEb = a * (b - 1) * (r - 1);
-  const SQeb = sqLimpa(SQtot - SQparc - SQB - SQAB, tol, 'erro (b)');
+  const resDireto = retirarMedia(dentroCel, chPar);
+  const SQeb = sqDireta(resDireto);
   conferirDecomposicao([SQbloco, SQA, SQea, SQB, SQAB, SQeb], SQtot, tol);
   if (glEa <= 0 || glEb <= 0) throw new StatError('Repetições insuficientes para estimar os erros (a) e (b).');
   // cada estrato é avaliado separadamente: a falta de variação em um não invalida o outro
-  const vA = erroValido(SQea, glEa, tol), vB = erroValido(SQeb, glEb, tol);
+  const vA = erroValido(SQea, glEa, cz.piso), vB = erroValido(SQeb, glEb, cz.piso);
   const QMa = vA ? SQea / glEa : 0, QMb = vB ? SQeb / glEb : 0;
   const linhas = [];
   if (delineamento === 'DBC') linhas.push(linhaF('Blocos', glBloco, SQbloco, QMa, glEa));
@@ -1311,7 +1414,7 @@ function anovaSubdividida(fatores, obs, delineamento) {
   obs.forEach(o => {
     const p = mpar.get(o.lv[0] + '|' + o.rep), c = mab.get(o.lv.join(',')), m1 = ma.get(String(o.lv[0]));
     const aj = p.s / p.n + c.s / c.n - m1.s / m1.n;
-    ajustados.push(aj); residuos.push(o.y - aj);
+    ajustados.push(o.y - resDireto[residuos.length]); residuos.push(resDireto[residuos.length]);
   });
   const grupos = new Map();
   obs.forEach((o, i) => { const kk = o.lv.join(','); if (!grupos.has(kk)) grupos.set(kk, []); grupos.get(kk).push(residuos[i]); });
@@ -1323,7 +1426,7 @@ function anovaSubdividida(fatores, obs, delineamento) {
     const mA = ma.get(lvA);
     let aj = mA.s / mA.n;
     if (mbl) { const bl = mbl.get('|' + rep); aj += bl.s / bl.n - mg; }
-    resA.push(e.s / e.n - aj);
+    resA.push(resPar[obs.findIndex(o => o.lv[0] + "|" + o.rep === kk)]);
   }
   // erro combinado para comparar A dentro de B: QMc = [QMa + (b − 1)QMb]/b, GL de Satterthwaite
   const QMc = vA && vB ? ((b - 1) * QMb + QMa) / b : 0;
@@ -1355,7 +1458,15 @@ function sqDentro(an, f, cond) {
 // ===================== LEITURA DE DADOS COLADOS =====================
 // códigos aceitos para dado ausente (célula vazia também é ausente). Textos fora desta lista são inválidos.
 const FALTANTES = new Set(['', 'na', 'n/a', 'nan', '-', 'nd', 'perdida', 'perdido']);
-const limparNum = s => String(s).trim().replace(/[   ]/g, '').replace(/\s/g, '').replace(/[−–]/g, '-').replace(/^\+/, '');
+const limparNum = s => {
+  let t = String(s).trim().replace(/[−–]/g, '-').replace(/^\+/, '').replace(/\s+%$/, '%');
+  // Espaço interno só é válido como agrupamento de milhares (não mistura separadores de milhar).
+  if (/\s/.test(t)) {
+    if (!/^-?[1-9]\d{0,2}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?(?:e[-+]?\d+)?%?$/i.test(t)) return t;
+    t = t.replace(/[ \u00a0\u202f]/g, '');
+  }
+  return t;
+};
 // Leitura com padrão explícito. modo 'virgula': 1.234,56 · modo 'ponto': 1,234.56.
 // Separador de milhar só é aceito em grupos de 3 dígitos com o primeiro grupo sem zero à esquerda.
 // Retorna { estado: 'vazio' | 'ok' | 'invalido', v, pct }
@@ -1371,6 +1482,8 @@ function lerNumero(s, modo) {
   let pct = false;
   if (t.endsWith('%')) { pct = true; t = t.slice(0, -1); }
   const rx = RX_NUM[modo];
+  const bruto = String(s).trim().replace(/\s+%$/, '%');
+  if (/[0-9][ \u00a0\u202f][0-9]/.test(bruto) && bruto.includes(modo === 'virgula' ? '.' : ',')) return { estado: 'invalido' };
   if (!/\d/.test(t) || !rx.test(t)) return { estado: 'invalido' };
   const mil = modo === 'virgula' ? '.' : ',', dec = modo === 'virgula' ? ',' : '.';
   const v = Number(t.split(mil).join('').replace(dec, '.'));
@@ -1453,7 +1566,7 @@ function numeroBR(s) {
   if (!/^-?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)) return NaN;
   return Number(t);
 }
-function lerTabela(texto) {
+function lerTabela(texto, preservarColunas = false) {
   const linhas = String(texto || '').replace(/\r\n?/g, '\n').split('\n');
   const temTab = linhas.some(l => l.includes('\t'));
   const temPV = !temTab && linhas.some(l => l.includes(';'));
@@ -1468,7 +1581,16 @@ function lerTabela(texto) {
   }
   const nc = Math.max(0, ...out.map(r => r.length));
   for (const r of out) while (r.length < nc) r.push('');
-  // remove colunas finais vazias
+  // Em ANOVA e na importação experimental, uma coluna final vazia COM cabeçalho é um bloco ou repetição
+  // declarado e inteiramente perdido: é preservada para que a ausência seja detectada. Uma coluna final
+  // vazia em todas as linhas, inclusive na primeira (tabulação sobrando ao copiar do Excel), não traz
+  // nenhuma informação e é descartada, como nos demais módulos.
+  if (preservarColunas) {
+    let ult = nc - 1;
+    while (ult >= 0 && out.every(r => r[ult] === '')) ult--;
+    return out.map(r => r.slice(0, ult + 1));
+  }
+  // remove colunas finais vazias nos demais módulos, inclusive colunas opcionais
   let last = nc - 1;
   while (last >= 0 && out.every(r => r[last] === '')) last--;
   return out.map(r => r.slice(0, last + 1));
@@ -1493,7 +1615,7 @@ function primeiraColunaEhTexto(texto) {
 
 // Um fator: linhas = tratamentos; colunas = repetições (DIC) ou blocos (DBC)
 function montarUmFator(texto, { temNomes = true, delineamento = 'DIC', nomeFator }) {
-  const tab = lerTabela(texto);
+  const tab = lerTabela(texto, true);
   if (!tab.length) throw new StatError('Cole os dados antes de calcular.');
   const nIds = temNomes ? 1 : 0;
   const cab = temCabecalho(tab, nIds);
@@ -1520,7 +1642,7 @@ function montarUmFator(texto, { temNomes = true, delineamento = 'DIC', nomeFator
 
 // Fatorial / subdividida: k colunas de identificação (níveis dos fatores), depois repetições/blocos
 function montarFatorial(texto, { k, nomes = [], delineamento = 'DIC', exigirCompleto = true }) {
-  const tab = lerTabela(texto);
+  const tab = lerTabela(texto, true);
   if (!tab.length) throw new StatError('Cole os dados antes de calcular.');
   if (tab[0].length <= k) throw new StatError(`Esperadas ${k} colunas com os níveis dos fatores seguidas das colunas de repetições/blocos.`);
   const cab = temCabecalho(tab, k);
@@ -1612,6 +1734,7 @@ function criarFmt(opc) {
     if (x === null || x === undefined || Number.isNaN(x)) return '-';
     if (!Number.isFinite(x)) return x > 0 ? '∞' : '-∞';
     let s = x.toFixed(d);
+    if (x !== 0 && Number(s) === 0) return troca(x.toExponential(4)).replace("e", "E");
     if (/^-0(\.0+)?$/.test(s)) s = s.slice(1);
     return troca(s);
   };
@@ -1669,7 +1792,7 @@ function textoF(p, alpha = 0.05, fm) {
 function cabecalhoRastreio(opc, extra) {
   const d = new Date();
   const data = d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-  return { t: 'rastreio', texto: `AgronoStat ${VERSAO}; análise feita em ${data}; nível de significância α = ${alfaTexto(opc.alpha ?? 0.05)}${extra ? '; ' + extra : ''}.` };
+  return { t: 'rastreio', texto: `AgronoStat ${VERSAO}; análise feita em ${data}; nível de significância α = ${alfaTexto(opc.alpha ?? 0.05)}${extra ? '; ' + extra : ''}${opc.escalaEntrada && opc.escalaEntrada !== 'numerica' ? '; escala de entrada: ' + (opc.escalaEntrada === 'percentual' ? 'porcentagem (0 a 100)' : 'proporção (0 a 1)') : ''}.` };
 }
 
 // ===================== RELATÓRIO DE ANOVA =====================
@@ -1759,7 +1882,7 @@ function linhaDMS(cmp, fm, d) {
   if (cmp.naoCalculado) return null;
   if (cmp.metodo === 'dunnett') return cmp.dms !== undefined ? `Dunnett: d = ${fm.num(cmp.d, 4)}; DMS = ${fm.num(cmp.dms, d + 1)}` : `Dunnett: d = ${fm.num(cmp.d, 4)}; a diferença mínima varia com as repetições de cada tratamento.`;
   if (cmp.metodo === 'tukey') return cmp.dms !== undefined ? `Tukey: q = ${fm.num(cmp.q, 4)}; DMS = ${fm.num(cmp.dms, d + 1)}` : `Tukey-Kramer (repetições desiguais): q = ${fm.num(cmp.q, 4)}; a DMS é calculada para cada par (veja as comparações par a par).`;
-  if (cmp.metodo === 't') return cmp.dms !== undefined ? `Fisher LSD: t = ${fm.num(cmp.t, 4)}; DMS = ${fm.num(cmp.dms, d + 1)}` : `Fisher LSD: t = ${fm.num(cmp.t, 4)}; a DMS é calculada para cada par.`;
+  if (cmp.metodo === 't' || cmp.metodo === 'lsd_protegido') return cmp.dms !== undefined ? `Fisher LSD: t = ${fm.num(cmp.t, 4)}; DMS = ${fm.num(cmp.dms, d + 1)}` : `Fisher LSD: t = ${fm.num(cmp.t, 4)}; a DMS é calculada para cada par.`;
   if (cmp.metodo === 'bonferroni') return cmp.dms !== undefined ? `Bonferroni (${cmp.npar} comparações): t = ${fm.num(cmp.t, 4)}; DMS = ${fm.num(cmp.dms, d + 1)}` : `Bonferroni (${cmp.npar} comparações): t = ${fm.num(cmp.t, 4)}; a DMS é calculada para cada par.`;
   if (cmp.metodo === 'duncan' || cmp.metodo === 'snk') {
     const nm = cmp.metodo === 'snk' ? 'SNK' : 'Duncan';
@@ -1779,7 +1902,7 @@ function notaTransformacao(opc) {
 function secaoMedias(titulo, items, erro, opc, fm, extra = {}) {
   const B = [];
   const transf = opc.transf && opc.transf !== 'nenhuma';
-  const comps = opc.metodos.map(m => compararMedias(items, erro.valido === false ? 0 : erro.QM, erro.gl, opc.alpha, m, { controle: opc.controle, alternativa: opc.dunnettAlt }));
+  const comps = opc.metodos.map(m => compararMedias(items, erro.valido === false ? 0 : erro.QM, erro.gl, opc.alpha, m, { controle: opc.controle, alternativa: opc.dunnettAlt, pares: !!opc.pares }));
   const d = opc.dec === 'auto' ? decimaisAuto(items.map(i => i.media)) : opc.dec;
   const dO = opc.dec === 'auto' ? decimaisAuto(items.map(i => i.mediaOrig)) : opc.dec;
   let ordem = items.map((x, i) => i);
@@ -1798,7 +1921,7 @@ function secaoMedias(titulo, items, erro, opc, fm, extra = {}) {
     if (!semTeste) for (const c of comps) r.push(c.letras[i]);
     return r;
   });
-  const rodape = semTeste ? ['Testes de médias não calculados: não há estimativa válida da variância residual. As médias são apresentadas apenas de forma descritiva.'] : comps.map(c => rodapeMetodo(c, opc.alpha));
+  const rodape = comps.length ? comps.map(c => rodapeMetodo(c, opc.alpha)) : ['Médias descritivas, sem comparações.'];
   if (!semTeste) {
     for (const c of comps) { const l = linhaDMS(c, fm, d); if (l) rodape.push(l); }
     for (const c of comps) rodape.push(METODOS_NOTA[c.metodo]);
@@ -1826,7 +1949,7 @@ function secaoMedias(titulo, items, erro, opc, fm, extra = {}) {
     }
   }
   if (extra.grafico !== false && items.length >= 2) {
-    const c = comps.find(x => x.metodo !== 'dunnett') || comps[0];
+    const c = comps.find(x => !x.naoCalculado && x.metodo !== 'dunnett') || comps.find(x => !x.naoCalculado);
     B.push({ t: 'grafico', tipo: 'barras', titulo, nomes: ordem.map(i => items[i].nome), valores: ordem.map(i => transf ? items[i].mediaOrig : items[i].media),
       letras: semTeste ? null : ordem.map(i => c.metodo === 'dunnett' ? (i === c.controle ? 'test.' : c.letras[i]) : c.letras[i]), eixoX: extra.rotulo || 'Tratamento', eixoY: opc.variavel || 'Média', dec: transf ? dO : d,
       nota: transf ? 'Barras: médias originais; letras: testes na escala transformada.' : null });
@@ -1872,22 +1995,24 @@ function secaoDupla(an, fr, fc, cond, erroLinhas, erroColunas, opc, fm, titulo) 
   const dO = opc.dec === 'auto' ? decimaisAuto(medO.flat()) : opc.dec;
   for (const m of opc.metodos) {
     const maius = Array.from({ length: nr }, () => []), minus = Array.from({ length: nr }, () => []);
-    let cmpL = null, cmpC = null;
+    let cmpL = null, cmpC = null; const omitidas = []; let algum = false;
     for (let j = 0; j < nc; j++) {
       const it = mediasFator(an, fr, { ...cond, [fc]: j });
       cmpL = compararMedias(it, QML, erroLinhas.gl, opc.alpha, m);
+      if (cmpL.naoCalculado) omitidas.push(F[fc].niveis[j] + ': ' + cmpL.naoCalculado); else algum = true;
       cmpL.letras.forEach((l, i) => { maius[i][j] = cmpL.naoCalculado ? '' : l.toUpperCase(); });
     }
     for (let i = 0; i < nr; i++) {
       const it = mediasFator(an, fc, { ...cond, [fr]: i });
       cmpC = compararMedias(it, QMC, erroColunas.gl, opc.alpha, m);
+      if (cmpC.naoCalculado) omitidas.push(F[fr].niveis[i] + ': ' + cmpC.naoCalculado); else algum = true;
       cmpC.letras.forEach((l, j) => { minus[i][j] = cmpC.naoCalculado ? '' : l; });
     }
     const cab = [`${F[fr].nome} \\ ${F[fc].nome}`, ...F[fc].niveis];
     const linhas = F[fr].niveis.map((nm, i) => [nm, ...F[fc].niveis.map((_, j) => `${fm.num(transf ? medO[i][j] : medias[i][j], transf ? dO : d)} ${maius[i][j]}${minus[i][j]}`.trim())]);
     const rod = [];
-    if (cmpL.naoCalculado || cmpC.naoCalculado) rod.push('Testes de médias não calculados para pelo menos uma direção: não há estimativa válida da variância residual correspondente.');
-    if (!cmpL.naoCalculado || !cmpC.naoCalculado) rod.push(`Médias seguidas pela mesma letra maiúscula na coluna (comparando níveis de ${F[fr].nome}) e minúscula na linha (comparando níveis de ${F[fc].nome}) não ${m === 'scottknott' ? 'diferem pelo agrupamento de Scott-Knott' : 'diferem entre si pelo teste de ' + cmpL.nome} a ${nivelTexto(opc.alpha)} de probabilidade.`,
+    if (omitidas.length) rod.push('Famílias sem comparações: ' + omitidas.join('; ') + '.');
+    if (algum) rod.push(`Médias seguidas pela mesma letra maiúscula na coluna (comparando níveis de ${F[fr].nome}) e minúscula na linha (comparando níveis de ${F[fc].nome}) não ${m === 'scottknott' ? 'diferem pelo agrupamento de Scott-Knott' : 'diferem entre si pelo teste de ' + cmpL.nome} a ${nivelTexto(opc.alpha)} de probabilidade.`,
       `Cada coluna (maiúsculas) e cada linha (minúsculas) forma uma família de comparações separada${Object.keys(cond).length ? '' : ''}.`);
     const dL = linhaDMS(cmpL, fm, d), dC = linhaDMS(cmpC, fm, d);
     if (dL) rod.push(`Para ${F[fr].nome} (maiúsculas): ${dL}`);
@@ -1949,14 +2074,13 @@ function blocosRegressao(titulo, x, items, erro, opc, fm, rotuloX, multi) {
   return B;
 }
 function equacao(coef, fm, xmax) {
-  // coeficientes que são só ruído numérico (contribuição desprezível) viram zero
-  const esc = Math.max(1, ...coef.map((c, j) => Math.abs(c) * Math.max(1, xmax || 1) ** j));
-  coef = coef.map((c, j) => (Math.abs(c) * Math.max(1, xmax || 1) ** j < 1e-9 * esc ? 0 : c));
-  let s = 'ŷ = ' + fm.coef(coef[0]);
+  // Representação de ida e volta do número de dupla precisão, sem eliminar termos.
+  const exato = x => String(x).replace('.', fm.virg ? ',' : '.').replace('e','E');
+  let s = 'ŷ = ' + exato(coef[0]);
   for (let j = 1; j < coef.length; j++) {
     const c = coef[j];
     if (c === 0) continue;
-    s += (c < 0 ? ' − ' : ' + ') + fm.coef(Math.abs(c)) + 'x' + (j === 2 ? '²' : j === 3 ? '³' : '');
+    s += (c < 0 ? ' − ' : ' + ') + exato(Math.abs(c)) + 'x' + (j === 2 ? '²' : j === 3 ? '³' : '');
   }
   return s;
 }
@@ -2017,8 +2141,9 @@ function relatorioANOVA(an, opc) {
     B.push({ t: 'secao', texto: 'Testes de médias' });
     if (intSig && !sempre) B.push({ t: 'alerta', nivel: 'info', texto: 'A interação A x B foi significativa: interprete principalmente o desdobramento (tabela de dupla entrada). As médias dos fatores isolados são apresentadas para fins descritivos e não devem ser interpretadas como efeitos independentes.' });
     const eA = an.erroA, eB = an.erroB;
-    B.push(...secaoMedias(`Médias de ${F[0].nome} (parcela)`, mediasFator(an, 0), eA, opc, fm, { rotulo: F[0].nome, rodape: ['Comparações feitas com o Erro (a); a unidade experimental de A é a parcela.', ...notaQuant(0)] }).blocos);
-    B.push(...secaoMedias(`Médias de ${F[1].nome} (subparcela)`, mediasFator(an, 1), eB, opc, fm, { rotulo: F[1].nome, rodape: ['Comparações feitas com o Erro (b).', ...notaQuant(1)] }).blocos);
+    const optsMarg = intSig && !sempre ? {...opc,metodos:[]} : opc;
+    B.push(...secaoMedias(`Médias de ${F[0].nome} (parcela)`, mediasFator(an, 0), eA, optsMarg, fm, { rotulo: F[0].nome, rodape: ['Comparações feitas com o Erro (a); a unidade experimental de A é a parcela.', ...notaQuant(0)] }).blocos);
+    B.push(...secaoMedias(`Médias de ${F[1].nome} (subparcela)`, mediasFator(an, 1), eB, optsMarg, fm, { rotulo: F[1].nome, rodape: ['Comparações feitas com o Erro (b).', ...notaQuant(1)] }).blocos);
     if (intSig) B.push(...secaoDupla(an, 0, 1, {}, an.erroComb, eB, opc, fm, ''));
     for (let f = 0; f < 2; f++) {
       if (!regOn(f)) continue;
@@ -2049,7 +2174,7 @@ function relatorioANOVA(an, opc) {
   if (tripla && !sempre) B.push({ t: 'alerta', nivel: 'info', texto: 'A interação tripla foi significativa: as conclusões devem vir dos desdobramentos condicionais (cada fator dentro das combinações dos outros dois). As médias marginais são apresentadas apenas para descrição, sem testes de médias, e os desdobramentos de interações duplas na média do terceiro fator foram omitidos.' });
   else if (pares2.some(intDupla) && !sempre) B.push({ t: 'alerta', nivel: 'info', texto: 'Houve interação dupla significativa: interprete principalmente os desdobramentos. As médias isoladas dos fatores envolvidos na interação são apresentadas para fins descritivos e não devem ser interpretadas como efeitos independentes.' });
   for (let f = 0; f < k; f++) {
-    const optsF = tripla && !sempre ? { ...opc, metodos: [] } : opc;
+    const optsF = envolvido(f) && !sempre ? { ...opc, metodos: [] } : opc;
     if (tripla && !sempre) {
       const it = mediasFator(an, f);
       const dd = opc.dec === 'auto' ? decimaisAuto(it.map(i => transf ? i.mediaOrig : i.media)) : opc.dec;
@@ -2063,25 +2188,13 @@ function relatorioANOVA(an, opc) {
     B.push(...secaoDupla(an, a, b, {}, erro, erro, opc, fm, ''));
   }
   if (tripla) {
-    const c = 2;
-    for (let lv = 0; lv < F[c].niveis.length; lv++) {
-      B.push({ t: 'secao', texto: `Desdobramento ${F[0].nome} x ${F[1].nome} dentro de ${F[c].nome} = ${F[c].niveis[lv]}` });
-      B.push(...secaoDupla(an, 0, 1, { [c]: lv }, erro, erro, opc, fm, `${F[c].nome} = ${F[c].niveis[lv]}`));
-    }
-    // C dentro de cada combinação A x B
-    B.push({ t: 'secao', texto: `${F[c].nome} dentro de cada combinação ${F[0].nome} x ${F[1].nome}` });
-    for (const m of opc.metodos) {
-      const linhas = [];
-      let algum = false;
-      for (let i = 0; i < F[0].niveis.length; i++) for (let j = 0; j < F[1].niveis.length; j++) {
-        const it = mediasFator(an, c, { 0: i, 1: j });
-        const cmp = compararMedias(it, erro.valido ? erro.QM : 0, erro.gl, alpha, m);
-        if (!cmp.naoCalculado) algum = true;
-        const d = opc.dec === 'auto' ? decimaisAuto(it.map(x => transf ? x.mediaOrig : x.media)) : opc.dec;
-        linhas.push([`${F[0].niveis[i]} / ${F[1].niveis[j]}`, ...it.map((x, z) => `${fm.num(transf ? x.mediaOrig : x.media, d)} ${cmp.naoCalculado ? '' : cmp.letras[z]}`.trim())]);
+    for (const [a,b] of pares2) {
+      const c = [0,1,2].find(i => i !== a && i !== b);
+      for (let lv = 0; lv < F[c].niveis.length; lv++) {
+        const titulo = `${F[c].nome} = ${F[c].niveis[lv]}`;
+        B.push({t:'secao', texto:`Desdobramento ${F[a].nome} x ${F[b].nome} dentro de ${titulo}`});
+        B.push(...secaoDupla(an,a,b,{[c]:lv},erro,erro,opc,fm,titulo));
       }
-      B.push({ t: 'tabela', titulo: `Médias de ${F[c].nome} em cada ${F[0].nome} / ${F[1].nome} (${METODOS[m]})`, cab: [`${F[0].nome} / ${F[1].nome}`, ...F[c].niveis], linhas,
-        rodape: [algum ? `Na linha, médias seguidas pela mesma letra não diferem pelo ${m === 'scottknott' ? 'agrupamento' : 'teste'} de ${METODOS[m]} a ${nivelTexto(alpha)} de probabilidade. Cada linha é uma família de comparações.` : 'Testes não calculados: sem estimativa válida da variância residual.', ...notaTransformacao(opc)] });
     }
   }
   // regressão para fatores declarados quantitativos
@@ -2200,7 +2313,9 @@ function testeT(texto, opc) {
     const dif = pares.map(([a, b]) => a - b), n = dif.length;
     if (n < 2) throw new StatError('São necessários pelo menos 2 pares completos.');
     const md = mean(dif), sd = Math.sqrt(variance(dif)), se = sd / Math.sqrt(n);
-    if (!(se > 0)) throw new StatError('Todas as diferenças são iguais: o erro padrão é zero e o teste t não pode ser calculado.');
+    // mesmo piso de precisão da ANOVA: variação das diferenças abaixo do espaçamento representável dos dados é arredondamento
+    const maxAbsPar = pares.flat().reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+    if (!(se > 0) || !((n - 1) * sd * sd > n * (8 * Number.EPSILON * maxAbsPar) ** 2)) throw new StatError('Todas as diferenças são iguais (dentro da precisão numérica dos dados): o erro padrão é zero e o teste t não pode ser calculado.');
     const t = md / se, gl = n - 1, p = pAlt(t, gl);
     const d = opc.dec === 'auto' ? decimaisAuto(pares.flat()) : opc.dec;
     const ic = icT(md, se, gl);
@@ -2263,16 +2378,20 @@ function quiQuadrado(texto, opc) {
   if (opc.modo === 'aderencia') {
     const cab = tab[0].slice(1).some(ehTextoNaoNum) || (tab[0].length === 1 && ehTextoNaoNum(tab[0][0]));
     const corpo0 = cab ? tab.slice(1) : tab;
-    const temNome = corpo0.some(r => ehTextoNaoNum(r[0]));
+    const temNome = opc.temNomes ?? (corpo0.some(r => ehTextoNaoNum(r[0])) || /^(classe|tratamento|gen[oó]tipo|id|identificador)$/i.test(tab[0][0] || ''));
     const off = temNome ? 1 : 0;
-    const corpo = corpo0.filter(r => numeroBR(r[off]) !== null);
+    const corpo = corpo0.filter(r => r.slice(off).some(c => numeroBR(c) !== null));
     if (corpo.length < 2) throw new StatError('Informe as frequências observadas de pelo menos duas classes.');
+    if (corpo.some(r => numeroBR(r[off]) === null)) throw new StatError('Há classe com frequência esperada, mas sem frequência observada. Informe 0 se a contagem for zero.');
     const cats = corpo.map((r, i) => temNome ? r[0] : `Classe ${i + 1}`);
     const obs = corpo.map((r, i) => { const v = numeroBR(r[off]); if (!Number.isFinite(v)) throw erroCelula(i, off, r[off], cab); if (v < 0) throw new StatError(`Frequência negativa na classe "${cats[i]}". Frequências observadas não podem ser negativas.`); return v; });
+    if (obs.some(v=>!Number.isSafeInteger(v))) throw new StatError('Frequências observadas devem ser contagens inteiras não negativas, até 9 × 10¹⁵.');
     const N = sum(obs);
     if (!(N > 0)) throw new StatError('A soma das frequências observadas é zero.');
     let esp;
-    const temEsp = corpo.every(r => Number.isFinite(numeroBR(r[off + 1])));
+    const preenchidosEsp = corpo.filter(r => numeroBR(r[off + 1]) !== null).length;
+    if (preenchidosEsp > 0 && (preenchidosEsp !== corpo.length || corpo.some(r => !Number.isFinite(numeroBR(r[off + 1]))))) throw new StatError('Frequências esperadas incompletas ou inválidas. Preencha todas as classes ou deixe toda a coluna vazia para testar proporções iguais.');
+    const temEsp = preenchidosEsp > 0;
     if (temEsp) {
       const e = corpo.map(r => numeroBR(r[off + 1])), se = sum(e);
       if (e.some(v => !(v > 0))) throw new StatError('As frequências ou proporções esperadas devem ser maiores que zero.');
@@ -2296,13 +2415,14 @@ function quiQuadrado(texto, opc) {
   // contingência
   const cab = tab.length > 1 && tab[0].slice(1).some(ehTextoNaoNum);
   let corpo = cab ? tab.slice(1) : tab;
-  const temNome = corpo.some(r => ehTextoNaoNum(r[0]));
+  const temNome = opc.temNomes ?? (corpo.some(r => ehTextoNaoNum(r[0])) || /^(gen[oó]tipo|tratamento|amostra|indiv[ií]duo|identificador|id|classe|linha)$/i.test(tab[0][0] || ''));
   const off = temNome ? 1 : 0;
   corpo = corpo.filter(r => r.slice(off).some(c => numeroBR(c) !== null));
   const nc = tab[0].length - off;
   const nomesC = cab ? tab[0].slice(off) : Array.from({ length: nc }, (_, j) => `Coluna ${j + 1}`);
   const nomesL = corpo.map((r, i) => temNome ? r[0] : `Linha ${i + 1}`);
   const O = corpo.map((r, i) => r.slice(off).map((c, j) => { const v = numeroBR(c); if (v === null) throw new StatError(`Falta a frequência da linha "${nomesL[i]}", coluna ${j + 1}. Use 0 para frequência zero.`); if (!Number.isFinite(v)) throw erroCelula(i, j + off, c, cab); if (v < 0) throw new StatError(`Frequência negativa na linha "${nomesL[i]}". Frequências não podem ser negativas.`); return v; }));
+  if (O.flat().some(v=>!Number.isSafeInteger(v))) throw new StatError('Frequências observadas devem ser contagens inteiras não negativas, até 9 × 10¹⁵.');
   const R = O.length, Cc = O[0].length;
   if (R < 2 || Cc < 2) throw new StatError('A tabela de contingência precisa de pelo menos 2 linhas e 2 colunas.');
   const tl = O.map(r => sum(r)), tc = O[0].map((_, j) => sum(O.map(r => r[j]))), N = sum(tl);
@@ -2345,10 +2465,12 @@ function quiQuadrado(texto, opc) {
 }
 
 function pearson(x, y) {
-  const mx = mean(x), my = mean(y);
-  let sxy = 0, sxx = 0, syy = 0;
-  for (let i = 0; i < x.length; i++) { sxy += (x[i] - mx) * (y[i] - my); sxx += (x[i] - mx) ** 2; syy += (y[i] - my) ** 2; }
-  return sxy / Math.sqrt(sxx * syy);
+  const dx = x.map(v => v - x[0]), dy = y.map(v => v - y[0]);
+  const sx = dx.reduce((m,v) => Math.max(m,Math.abs(v)),0), sy = dy.reduce((m,v) => Math.max(m,Math.abs(v)),0);
+  if (!(sx > 0 && sy > 0) || !Number.isFinite(sx) || !Number.isFinite(sy)) return NaN;
+  const X = dx.map(v => v/sx), Y = dy.map(v => v/sy), mx = mean(X), my = mean(Y);
+  const u = X.map(v => v-mx), w = Y.map(v => v-my);
+  return Math.max(-1,Math.min(1,sum(u.map((v,i)=>v*w[i])) / (Math.sqrt(sum(u.map(v=>v*v))) * Math.sqrt(sum(w.map(v=>v*v))))));
 }
 // ajustes de p para múltiplas comparações
 function ajustarHolm(ps) {
@@ -2378,12 +2500,12 @@ function correlacao(texto, opc) {
     for (let i = 0; i < k; i++) {
       const r = [nomes[i]];
       for (let j = 0; j < k; j++) {
-        if (j === i) { r.push('1'); continue; }
+        if (j === i) { const x = finitos(colunas[i]); r.push(x.length >= 3 && x.some(v=>v!==x[0]) ? '1' : '-'); continue; }
         const pares = colunas[i].map((v, z) => [v, colunas[j][z]]).filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b));
         const n = pares.length;
         let x = pares.map(p => p[0]), y = pares.map(p => p[1]);
         if (met === 'spearman') { x = ranks(x); y = ranks(y); }
-        const def = n >= 3 && variance(x) > 0 && variance(y) > 0;
+        const def = n >= 3 && x.some(v=>v!==x[0]) && y.some(v=>v!==y[0]) && Number.isFinite(pearson(x,y));
         const rr = def ? Math.max(-1, Math.min(1, pearson(x, y))) : NaN;
         const t = rr * Math.sqrt((n - 2) / (1 - rr * rr));
         const p = !def ? NaN : Math.abs(rr) >= 1 ? 0 : ptTwo(Math.abs(t), n - 2);
@@ -2398,7 +2520,10 @@ function correlacao(texto, opc) {
       }
       linhas.push(r);
     }
-    const holm = ajustarHolm(ps), bh = ajustarBH(ps);
+    const validos = lista.map((l,i)=>Number.isFinite(l.p)?i:-1).filter(i=>i>=0);
+    const holm = ps.map(()=>NaN), bh = ps.map(()=>NaN);
+    const h = ajustarHolm(validos.map(i=>ps[i])), b = ajustarBH(validos.map(i=>ps[i]));
+    validos.forEach((i,j)=>{holm[i]=h[j];bh[i]=b[j];});
     B.push({ t: 'dados', metodo: met, pares: lista.map((l, z) => ({ par: l.par, n: l.n, r: l.rr, p: l.p, holm: holm[z], bh: bh[z], ic: l.icv })) });
     const nomeM = met === 'pearson' ? 'Pearson (r)' : 'Spearman (rₛ)';
     B.push({ t: 'tabela', titulo: `Matriz de correlação de ${nomeM}`, cab: ['', ...nomes], linhas,
@@ -2406,7 +2531,7 @@ function correlacao(texto, opc) {
     B.push({ t: 'tabela', titulo: `Detalhes: ${nomeM}`, recolhido: true, cab: ['Par', 'n', met === 'pearson' ? 'r' : 'rₛ', ...(met === 'pearson' ? [`IC ${Math.round((1 - A) * 100)}% de r`] : []), 'p-valor', 'p (Holm)', 'p (Benjamini-Hochberg)'],
       linhas: lista.map((l, z) => [l.par, String(l.n), fm.num(l.rr, 4), ...(met === 'pearson' ? [l.ic] : []), fm.p(l.p), Number.isFinite(l.p) ? fm.p(holm[z]) : '-', Number.isFinite(l.p) ? fm.p(bh[z]) : '-']),
       rodape: [met === 'pearson' ? 'IC pela transformação z de Fisher. O coeficiente de Pearson mede apenas associação linear.' : 'Spearman com postos médios nos empates; p-valor pela aproximação t (não exato), adequada para n moderado.',
-        `Holm controla a taxa de erro do conjunto das ${lista.length} correlações; Benjamini-Hochberg controla a taxa de falsas descobertas.`] });
+        `A família contém ${validos.length} correlações calculáveis; Holm controla a taxa de erro familiar. Benjamini-Hochberg controla a taxa de falsas descobertas sob independência ou dependência positiva apropriada.`] });
   }
   B.push({ t: 'p', texto: 'Correlação indica associação entre as variáveis, não relação de causa e efeito.' });
   if (colunas.length === 2) {
@@ -2439,15 +2564,16 @@ function regressaoSimples(texto, opc) {
   let ultimo = null;
   for (let g = 1; g <= grau; g++) {
     const f = polyFitW(x, y, x.map(() => 1), g);
-    const SQres = sum(y.map((v, i) => (v - f.fitted[i]) ** 2)), SQreg = SQtot - SQres;
+    const SQres = sum(f.resid.map(v=>v*v)), SQreg = SQtot - SQres;
     const glR = g, glE = n - g - 1, QMe = SQres / glE;
-    const F = QMe > 1e-12 * SQtot / Math.max(1, glE) ? (SQreg / glR) / QMe : NaN, p = Number.isFinite(F) ? pfUpper(F, glR, glE) : NaN;
+    const F = QMe > (32 * Number.EPSILON)**2 * SQtot / Math.max(1, glE) ? (SQreg / glR) / QMe : NaN, p = Number.isFinite(F) ? pfUpper(F, glR, glE) : NaN;
     const R2 = SQreg / SQtot, R2a = 1 - (1 - R2) * (n - 1) / glE;
     resumo.push([['', 'Linear', 'Quadrático', 'Cúbico'][g], equacao(f.coef, fm, Math.max(...x.map(Math.abs))), fm.num(R2, 4), fm.num(R2a, 4), fm.num(F, 4), fm.p(p), sigMarca(p, A)]);
     ultimo = { g, f, SQres, SQreg, glR, glE, QMe, F, p, R2 };
   }
   const u = ultimo;
-  B.push({ t: 'dados', coef: u.f.coef, se: u.f.inv ? u.f.coef.map((c, j) => Math.sqrt(u.f.inv[j][j] * u.QMe)) : null, F: u.F, p: u.p, R2: u.R2, SQres: u.SQres });
+  if (!Number.isFinite(u.F)) B.push({ t: 'alerta', nivel: 'aviso', texto: 'Sem estimativa residual numericamente válida: F, p, testes dos coeficientes e intervalos de confiança não são calculáveis. O ajuste é apresentado apenas descritivamente.' });
+  B.push({ t: 'dados', coef: u.f.coef, se: u.f.inv && Number.isFinite(u.F) ? u.f.coef.map((c, j) => Math.sqrt(u.f.inv[j][j] * u.QMe)) : null, F: u.F, p: u.p, R2: u.R2, SQres: u.SQres });
   B.push({ t: 'tabela', titulo: 'Análise de variância da regressão', cab: ['FV', 'GL', 'SQ', 'QM', 'F', 'p-valor', `Sig. (${nivelTexto(A)})`], linhas: [
     ['Regressão', String(u.glR), fm.num(u.SQreg, dA), fm.num(u.SQreg / u.glR, dA), fm.num(u.F, dA), fm.p(u.p), sigMarca(u.p, A)],
     ['Resíduo', String(u.glE), fm.num(u.SQres, dA), fm.num(u.QMe, dA), '', '', ''],
@@ -2461,15 +2587,17 @@ function regressaoSimples(texto, opc) {
     rodape: ['R² calculado sobre as observações individuais (SQ da regressão / SQ total).'] });
   if (grau === 1) {
     const r = pearson(x, y);
-    B.push({ t: 'p', texto: `Correlação de Pearson: r = ${fm.num(r, 4)}. ${ehSig(u.p, A) ? `Pelo modelo, a cada unidade de aumento em ${nomes[0]}, ${nomes[1]} varia em média ${fm.coef(u.f.coef[1])} unidades, dentro do intervalo de X estudado.` : 'A regressão não foi significativa ao nível escolhido.'}` });
+    B.push({ t: 'p', texto: `Correlação de Pearson: r = ${fm.num(r, 4)}. ${ehSig(u.p, A) ? `Pelo modelo, a cada unidade de aumento em ${nomes[0]}, ${nomes[1]} varia em média ${fm.coef(u.f.coef[1])} unidades, dentro do intervalo de X estudado.` : Number.isFinite(u.p) ? 'A regressão não foi significativa ao nível escolhido.' : 'O teste de significância da regressão não pôde ser calculado.'}` });
   }
   if (grau >= 2) {
     const est = pontosEstacionarios(u.f.coef, Math.min(...x), Math.max(...x));
     if (est.length) B.push({ t: 'p', texto: 'Pontos estacionários estimados pelo modelo: ' + est.map(e => `${e.tipo} em x = ${fm.coef(e.x)} (ŷ = ${fm.coef(e.y)})${e.dentro ? '' : ', fora do intervalo estudado'}`).join('; ') + '. São estimativas do modelo, não recomendações.' });
   }
-  const res = y.map((v, i) => v - u.f.fitted[i]);
-  const sw = shapiroWilk(res);
-  B.push({ t: 'p', texto: `Normalidade dos resíduos (Shapiro-Wilk): W = ${fm.num(sw.W, 4)}, p = ${fm.p(sw.p)}${sw.p < ALFA_PRESSUPOSTOS ? '; há evidência de desvio da normalidade.' : '.'}` });
+  const res = u.f.resid;
+  if (Number.isFinite(u.F)) {
+    const sw = shapiroWilk(res);
+    B.push({ t: 'p', texto: `Normalidade dos resíduos (Shapiro-Wilk): W = ${fm.num(sw.W, 4)}, p = ${fm.p(sw.p)}${sw.p < ALFA_PRESSUPOSTOS ? '; há evidência de desvio da normalidade.' : '.'}` });
+  } else B.push({ t: 'p', texto: 'Normalidade dos resíduos não avaliada: os resíduos são nulos dentro da precisão numérica (ajuste perfeito).' });
   B.push({ t: 'grafico', tipo: 'regressao', titulo, pontos: true, series: [{ nome: null, x, y, coef: u.f.coef, eq: equacao(u.f.coef, fm, Math.max(...x.map(Math.abs))), R2: u.R2 }], eixoX: nomes[0], eixoY: nomes[1], nota: 'Curva traçada apenas dentro do intervalo de X observado.' });
   B.push({ t: 'grafico', tipo: 'regressao', titulo: 'Resíduos versus valores ajustados', pontos: true, series: [{ nome: null, x: u.f.fitted, y: res, coef: [0, 0] }], eixoX: 'Valores ajustados', eixoY: 'Resíduo' });
   return B;
@@ -2521,6 +2649,7 @@ function naoParametrico(texto, opc) {
     else {
       const tc = sum(rk.ties.map(t => t ** 3 - t));
       const sd = Math.sqrt(n1 * n2 / 12 * ((N + 1) - tc / (N * (N - 1))));
+      if (!(sd > 0)) throw new StatError('Todos os valores dos dois grupos são iguais: a variância dos postos é nula e o teste de Mann-Whitney não é calculável pela aproximação normal.');
       const dz = W - n1 * n2 / 2;
       const corr = alt === 'bilateral' ? Math.sign(dz) * 0.5 : alt === 'maior' ? 0.5 : -0.5;
       const z = (dz - corr) / sd;
@@ -2571,7 +2700,7 @@ function naoParametrico(texto, opc) {
   if (opc.modo === 'friedman') {
     // linhas = blocos, colunas = tratamentos
     const k = colunas.length;
-    if (k < 2) throw new StatError('Cole uma coluna por tratamento e uma linha por bloco.');
+    if (k < 3) throw new StatError('O teste de Friedman requer pelo menos três tratamentos; para duas condições pareadas, considere Wilcoxon.');
     const nl = colunas[0].length;
     const linhas = [];
     let incompletos = 0;
@@ -2581,6 +2710,7 @@ function naoParametrico(texto, opc) {
     const R = new Array(k).fill(0);
     let tc = 0;
     for (const r of linhas) { const rk = ranks(r); rk.forEach((v, j) => { R[j] += v; }); tc += sum(rk.ties.map(t => t ** 3 - t)); }
+    if (tc === b * k * (k * k - 1)) throw new StatError('Todos os tratamentos empatam dentro de cada bloco: a correção para empates é nula e Friedman não é calculável.');
     const Q = (12 / (b * k * (k + 1)) * sum(R.map(v => v * v)) - 3 * b * (k + 1)) / (1 - tc / (b * k * (k * k - 1)));
     const p = pchisqUpper(Q, k - 1);
     B.push({ t: 'dados', Q, p });
@@ -2600,6 +2730,7 @@ function naoParametrico(texto, opc) {
   const R = []; let pos = 0;
   for (const g of grupos) { R.push(sum(rk.slice(pos, pos + g.length))); pos += g.length; }
   const tc = sum(rk.ties.map(t => t ** 3 - t));
+  if (tc === N ** 3 - N) throw new StatError('Todos os valores são iguais: a correção para empates é nula e Kruskal-Wallis e Dunn não são calculáveis.');
   const H = (12 / (N * (N + 1)) * sum(R.map((r, i) => r * r / grupos[i].length)) - 3 * (N + 1)) / (1 - tc / (N ** 3 - N));
   const k = grupos.length, p = pchisqUpper(H, k - 1);
   B.push({ t: 'titulo', texto: 'Teste de Kruskal-Wallis' }, cabecalhoRastreio(opc));
@@ -2633,7 +2764,7 @@ function comparacaoAvulsa(texto, opc) {
   const tab = lerTabela(texto);
   if (!tab.length) throw new StatError('Cole os tratamentos e suas médias.');
   const corpo0 = tab.length > 1 && ehTextoNaoNum(tab[0][1] || '') ? tab.slice(1) : tab;
-  const temNome = corpo0.some(r => ehTextoNaoNum(r[0]));
+  const temNome = opc.temNomes ?? (corpo0.some(r => ehTextoNaoNum(r[0])) || /^(classe|tratamento|gen[oó]tipo|id|identificador)$/i.test(tab[0][0] || ''));
   const off = temNome ? 1 : 0;
   const corpo = corpo0.filter(r => numeroBR(r[off]) !== null);
   if (corpo.length < 2) throw new StatError('Informe pelo menos duas médias.');
@@ -2720,12 +2851,17 @@ function dunnettP(t, ni, n0, gl, bilateral = true) {
 
 // ===================== COMPONENTES PRINCIPAIS =====================
 function jacobiAutovalores(A) {
-  const n = A.length, a = A.map(r => [...r]);
+  const n = A.length;
+  const escala = Math.max(...A.flat().map(Math.abs));
+  if (!(escala > 0) || !Number.isFinite(escala)) throw new StatError('A matriz da PCA não tem escala numérica representável. Confira as variáveis e as unidades.');
+  const a = A.map(r => r.map(v => v / escala));
   const V = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
+  const tol = 32 * Number.EPSILON * Math.max(1,n);
+  let convergiu = false;
   for (let varr = 0; varr < 100; varr++) {
     let off = 0;
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += a[i][j] * a[i][j];
-    if (off < 1e-22) break;
+    if (off <= tol * tol) { convergiu = true; break; }
     for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
       if (Math.abs(a[p][q]) < 1e-300) continue;
       const theta = (a[q][q] - a[p][p]) / (2 * a[p][q]);
@@ -2745,15 +2881,25 @@ function jacobiAutovalores(A) {
       }
     }
   }
-  const vals = a.map((r, i) => r[i]);
+  if (!convergiu) {
+    const resto = Math.sqrt(sum(a.flatMap((r,i) => r.slice(i+1).map(v=>v*v))));
+    if (resto > tol) throw new StatError('A decomposição de componentes principais não convergiu.');
+  }
+  const vals = a.map((r,i)=>r[i]);
+  if (vals.some(v=>v < -tol)) throw new StatError('A matriz da PCA apresentou autovalor negativo além da precisão numérica.');
   const ordem = vals.map((v, i) => i).sort((i, j) => vals[j] - vals[i]);
-  return { valores: ordem.map(i => Math.max(vals[i], 0)), vetores: ordem.map(i => V.map(r => r[i])) };
+  return { valores: ordem.map(i => Math.max(vals[i], 0) * escala), vetores: ordem.map(i => V.map(r => r[i])) };
 }
 function calcularPCA(X, padronizar) {
   const n = X.length, p = X[0].length;
-  const med = range0(p).map(j => mean(X.map(r => r[j])));
-  const dp = range0(p).map(j => Math.sqrt(variance(X.map(r => r[j]))));
-  const Z = X.map(r => r.map((v, j) => (v - med[j]) / (padronizar ? dp[j] : 1)));
+  const base = X[0];
+  const D = X.map(r => r.map((v,j)=>v-base[j]));
+  const desloc = range0(p).map(j=>mean(D.map(r=>r[j])));
+  const med = base.map((v,j)=>v+desloc[j]);
+  const Y = D.map(r=>r.map((v,j)=>v-desloc[j]));
+  const dp = range0(p).map(j=>Math.sqrt(sum(Y.map(r=>r[j]**2))/(n-1)));
+  if(dp.some(v=>!(v>0)||!Number.isFinite(v))) throw new StatError('Variável constante ou variância fora da precisão representável. Confira as unidades.');
+  const Z = Y.map(r=>r.map((v,j)=>v/(padronizar?dp[j]:1)));
   const C = range0(p).map(i => range0(p).map(j => sum(Z.map(r => r[i] * r[j])) / (n - 1)));
   const { valores, vetores } = jacobiAutovalores(C);
   // sinal: maior elemento em módulo de cada vetor fica positivo
@@ -2771,7 +2917,7 @@ function componentesPrincipais(texto, opc) {
   if (!tab.length) throw new StatError('Preencha a planilha antes de calcular.');
   const cab = tab.length > 1 && tab[0].slice(1).some(ehTextoNaoNum);
   const corpo = cab ? tab.slice(1) : tab;
-  const temNome = corpo.some(r => ehTextoNaoNum(r[0]));
+  const temNome = opc.temNomes ?? (corpo.some(r => ehTextoNaoNum(r[0])) || /^(gen[oó]tipo|tratamento|amostra|indiv[ií]duo|identificador|id|classe|linha)$/i.test(tab[0][0] || ''));
   const off = temNome ? 1 : 0;
   const nomesVar = (cab ? tab[0].slice(off) : []).map((v, j) => v || `Var${j + 1}`);
   const p = Math.max(...corpo.map(r => r.length)) - off;
@@ -2832,7 +2978,7 @@ return { pnorm, qnorm, ptTwo, pfUpper, pchisqUpper, qtTwo, ptukey, qtukey, shapi
  compararMedias, scottKnott, letrasDeSignificancia, regressaoMedias, anovaFatorial, anovaDQL, anovaSubdividida, mediasFator,
  lerTabela, numeroBR, primeiraColunaEhTexto, temCabecalho, montarUmFator, montarFatorial, montarDQL, lerColunas, prepararObs, relatorioANOVA, rodarANOVA,
  descritiva, testeT, quiQuadrado, correlacao, regressaoSimples, naoParametrico, comparacaoAvulsa, ehQuantitativo, StatError, TRANSF, METODOS, fisher2x2, ranks, dunnettCritico, dunnettP, componentesPrincipais, calcularPCA,
- lerNumero, classificarNumero, interpretarValores, VERSAO, ajustarHolm, ajustarBH, pontosEstacionarios, sigMarca, polyFitW, ptukeyUpper, qfUpper, qchisqUpper, ptUpper, transformar, validarDQL, sqDentro };
+ lerNumero, classificarNumero, interpretarValores, VERSAO, ajustarHolm, ajustarBH, pontosEstacionarios, sigMarca, polyFitW, ptukeyUpper, qfUpper, qchisqUpper, ptUpper, transformar, validarDQL, sqDentro, equacao, criarFmt };
 })();
 if (typeof module !== 'undefined') module.exports = Motor;
 
@@ -3006,13 +3152,14 @@ const grade = () => (estado.grades[estado.mod] ||= construir(estado.mod, st(), n
 const E = () => estrutura(estado.mod, st());
 let fatoresDetectados = null;
 const pilha = {};
-function snapshot() { return JSON.stringify({ s: st(), g: grade() }); }
+function snapshot() { return JSON.stringify({ s: st(), g: grade(), sep: sepModo(), escala: escalaModo() }); }
 function empilhar(snap) { digitou = false; const p = (pilha[estado.mod] ||= []); p.push(snap || snapshot()); if (p.length > 60) p.shift(); $('#btDesfazer').disabled = false; }
 function desfazer() {
   const p = pilha[estado.mod] || [];
   if (!p.length) return;
   const o = JSON.parse(p.pop());
   estado.setups[estado.mod] = o.s; estado.grades[estado.mod] = o.g;
+  (estado.sep ||= {})[estado.mod] = o.sep || "auto"; (estado.escala ||= {})[estado.mod] = o.escala || "numerica";
   $('#btDesfazer').disabled = !p.length;
   renderEstrutura(); renderGrade(); validar(); salvar();
   toast('Última alteração desfeita');
@@ -3311,71 +3458,95 @@ function colar(r0, c0, bloco, txt) {
     r0 = 0;
   }
   const precisaL = r0 + dados.length, precisaC = c0 + largura(dados.length ? dados : [[]]);
-  let avisos = [];
   const s = st();
-  if (precisaC > Ee.cols.length) {
-    if (Ee.cresce && Ee.cresce.colunas) { s[Ee.cresce.colunas] = limitar(Ee.cresce.colunas, s[Ee.cresce.colunas] + (precisaC - Ee.cols.length)); }
-    else avisos.push(`o bloco tem ${precisaC - Ee.cols.length} coluna(s) a mais que a planilha`);
-  }
-  if (precisaL > g0.linhas.length) {
-    if (Ee.cresce && Ee.cresce.linhas) s[Ee.cresce.linhas] = limitar(Ee.cresce.linhas, precisaL);
-    else avisos.push(`o bloco tem ${precisaL - g0.linhas.length} linha(s) a mais que as ${g0.linhas.length} da planilha`);
-  }
-  estado.grades[estado.mod] = construir(estado.mod, s, g0);
+  try {
+    if (precisaC > Ee.cols.length) {
+      if (!Ee.cresce?.colunas) throw new Error('Colunas excedem a estrutura.');
+      s[Ee.cresce.colunas] = exigirLimite(Ee.cresce.colunas, s[Ee.cresce.colunas] + precisaC - Ee.cols.length);
+    }
+    if (precisaL > g0.linhas.length) {
+      if (!Ee.cresce?.linhas) throw new Error('Linhas excedem a estrutura.');
+      s[Ee.cresce.linhas] = exigirLimite(Ee.cresce.linhas, precisaL);
+    }
+    estado.grades[estado.mod] = construir(estado.mod, s, g0);
+    const g = grade(), E2 = E();
+    dados.forEach((row,i) => row.forEach((v,j) => {
+      const r = r0+i, c = c0+j;
+      if (!g.linhas[r] || !E2.cols[c] || E2.cols[c].ro) throw new Error('A colagem inclui uma posição indisponível ou protegida.');
+      g.linhas[r][c] = v;
+    }));
+  } catch(e) { restaurarImportacao(snap); renderEstrutura(); renderGrade(); validar(); status('Colagem recusada: '+e.message,'erro'); return; }
   const g = grade(), E2 = E();
-  let n = 0;
-  dados.forEach((row, i) => row.forEach((v, j) => {
-    const r = r0 + i, c = c0 + j;
-    if (!g.linhas[r] || !E2.cols[c] || E2.cols[c].ro) return;
-    g.linhas[r][c] = v; n++;
-  }));
+  const n = dados.reduce((s,r)=>s+r.length,0);
   empilhar(snap);
   renderEstrutura(); renderGrade(); validar(); salvar();
-  toast(avisos.length ? `Colado, mas ${avisos.join(' e ')}: confira a estrutura.` : `${n} valores colados`);
+  toast(`${n} valores colados`);
   if (dados.length) { ancora = { r: r0, c: c0 }; definirSel(ancora, { r: Math.min(g.linhas.length - 1, r0 + dados.length - 1), c: Math.min(E2.cols.length - 1, c0 + largura(dados) - 1) }); }
 }
 
 // ---------- tabela inteira (colagem, importação, exemplo) ----------
+function exigirLimite(chave, v) {
+  const [min,max] = LIMITES[chave] || [1,999];
+  if (!Number.isInteger(v) || v < min || v > max) throw new Error(`${chave}: ${v} fora do intervalo ${min} a ${max}. Nenhum dado foi alterado.`);
+  return v;
+}
+function restaurarImportacao(snap) {
+  const o = JSON.parse(snap);
+  estado.setups[estado.mod] = o.s; estado.grades[estado.mod] = o.g;
+  (estado.sep ||= {})[estado.mod] = o.sep || 'auto'; (estado.escala ||= {})[estado.mod] = o.escala || 'numerica';
+}
 function carregarTabela(texto, origem) {
-  const tab = Motor.lerTabela(texto);
-  if (!tab.length) { toast('Nada para carregar'); return; }
+  const snap = snapshot();
+  try { carregarTabelaInterna(texto, origem); return true; }
+  catch (e) { restaurarImportacao(snap); renderEstrutura(); renderGrade(); validar(); salvar(); status('Importação recusada: ' + e.message, 'erro'); toast('Importação recusada. Os dados anteriores foram preservados.'); return false; }
+}
+function carregarTabelaInterna(texto, origem) {
+  const tab = Motor.lerTabela(texto, ['umfator','fatorial','subdividida','dql'].includes(estado.mod));
+  if (!tab.length) throw new Error('Nada para carregar.');
   const snap = snapshot();
   // dados novos: o padrão numérico escolhido para a tabela anterior não é reaproveitado sem verificação
   if (estado.sep && estado.sep[estado.mod] && estado.sep[estado.mod] !== 'auto') { estado.sep[estado.mod] = 'auto'; }
+  (estado.escala ||= {})[estado.mod] = 'numerica';
   const m = estado.mod, s = st();
   const W = Math.max(...tab.map(r => r.length));
   const temCab = (n) => Motor.temCabecalho(tab, n);
   let avisos = [];
-  const detectaDel = h => { if (!h) return; const t = h.join(' '); if (/bloco/i.test(t)) s.del = 'DBC'; else if (/rep/i.test(t)) s.del = 'DIC'; };
+  // O delineamento e o número de fatores são definidos pelo usuário, não pelo cabeçalho.
+  const detectaDel = () => {};
   if (m === 'umfator') {
     const cab = temCab(1), corpo = cab ? tab.slice(1) : tab;
     if (cab) { detectaDel(tab[0]); if (tab[0][0] && !/^trat/i.test(tab[0][0])) s.nomeFator = tab[0][0]; }
-    s.trat = limitar('trat', corpo.length); s.reps = limitar('reps', W - 1);
+    s.trat = exigirLimite('trat', corpo.length); s.reps = exigirLimite('reps', W - 1);
     const g = construir(m, s, null);
-    corpo.forEach((row, r) => { if (!g.linhas[r]) return; g.linhas[r] = range(W).map(j => row[j] ?? ''); if (!g.linhas[r][0]) g.linhas[r][0] = `T${r + 1}`; });
+    corpo.forEach((row, r) => { if (!g.linhas[r]) return; g.linhas[r] = range(W).map(j => row[j] ?? ''); if (!g.linhas[r][0]) throw new Error(`Identificador de tratamento ausente na linha ${r+1+(cab?1:0)}.`); });
     estado.grades[m] = g;
   } else if (m === 'fatorial' || m === 'subdividida') {
     let k = m === 'fatorial' ? s.k : 2;
-    if (m === 'fatorial') {
-      // conta colunas iniciais com texto: indica 3 fatores quando a 3ª coluna também é de níveis
-      const c3 = temCab(3) ? tab.slice(1) : tab;
-      if (W >= 5 && c3.some(r => ehTexto(r[2] ?? ''))) k = 3;
-      else if (k === 3 && !(temCab(3) ? tab.slice(1) : tab).some(r => ehTexto(r[2] ?? '')) && (temCab(2) ? tab.slice(1) : tab).some(r => ehTexto(r[0] ?? '') || ehTexto(r[1] ?? ''))) k = 2;
-      s.k = k;
-    }
     const cab = temCab(k), corpo = cab ? tab.slice(1) : tab;
     if (cab) detectaDel(tab[0].slice(k));
+    if (W <= k) throw new Error('Colunas insuficientes para os fatores configurados.');
+    const chavesOrigem = new Map();
+    corpo.forEach((row,i) => {
+      const ids = row.slice(0,k), linha = i + (cab ? 2 : 1);
+      if (ids.some(x => !x || /[;\t\n]/.test(x))) throw new Error(`Linha ${linha}: nível ausente ou contém separador reservado (;).`);
+      const chave = JSON.stringify(ids);
+      if (chavesOrigem.has(chave)) throw new Error(`Combinação ${ids.join(' / ')} duplicada nas linhas ${chavesOrigem.get(chave)} e ${linha}. Confira também o número de fatores.`);
+      chavesOrigem.set(chave,linha);
+      if (row.slice(k).some(v => Motor.classificarNumero(v).cls === 'invalido')) throw new Error(`Linha ${linha}: coluna de resposta inválida. Confira o número de fatores.`);
+    });
     const niveis = range(k).map(f => [...new Set(corpo.map(r => r[f] ?? '').filter(x => x !== ''))]);
+    if (niveis.some(n => n.length < 2 || n.length > 50)) throw new Error('Cada fator precisa de 2 a 50 níveis.');
+    if (niveis.reduce((p,n)=>p*n.length,1)*(W-k) > 60000) throw new Error('Tabela fatorial excede 60.000 parcelas.');
     range(k).forEach(f => { s.fatores[f].niveis = niveis[f].join('; '); if (cab && tab[0][f]) s.fatores[f].nome = tab[0][f]; });
-    s.reps = limitar('reps', W - k);
+    s.reps = exigirLimite('reps', W - k);
     const g = construir(m, s, null);
     const pos = new Map(g.chaves.map((c, i) => [c, i]));
     const vistos = new Set();
     corpo.forEach(row => {
       const key = range(k).map(f => niveis[f].indexOf(row[f] ?? '')).join(',');
       const i = pos.get(key);
-      if (i === undefined) return;
-      if (vistos.has(key)) avisos.push(`combinação ${range(k).map(f => row[f]).join(' / ')} repetida`);
+      if (i === undefined) throw new Error('Não foi possível mapear os níveis dos fatores.');
+      if (vistos.has(key)) throw new Error('Combinação duplicada.');
       vistos.add(key);
       range(s.reps).forEach(j => { g.linhas[i][k + j] = row[k + j] ?? ''; });
     });
@@ -3384,7 +3555,8 @@ function carregarTabela(texto, origem) {
     estado.grades[m] = g;
   } else if (m === 'dql') {
     const cab = ehTexto(tab[0][3] ?? ''), corpo = cab ? tab.slice(1) : tab;
-    s.t = limitar('t', Math.round(Math.sqrt(corpo.length)));
+    if (W !== 4 || !Number.isInteger(Math.sqrt(corpo.length))) throw new Error('DQL exige quatro colunas e número quadrado de parcelas.');
+    s.t = exigirLimite('t', Math.sqrt(corpo.length));
     const g = construir(m, s, null);
     corpo.forEach((row, r) => { if (g.linhas[r]) g.linhas[r] = range(4).map(j => row[j] ?? ''); });
     if (corpo.length !== s.t * s.t) avisos.push(`há ${corpo.length} parcelas; um quadrado ${s.t} × ${s.t} tem ${s.t * s.t}`);
@@ -3392,10 +3564,10 @@ function carregarTabela(texto, origem) {
   } else if (m === 'pca') {
     const cab = tab.length > 1 && tab[0].slice(1).some(ehTexto);
     let corpo = cab ? tab.slice(1) : tab;
-    const temNome = corpo.some(r => ehTexto(r[0] ?? ''));
+    const temNome = corpo.some(r => ehTexto(r[0] ?? '')) || (cab && /^(gen[oó]tipo|tratamento|amostra|indiv[ií]duo|identificador|id|classe|linha)$/i.test(tab[0][0] || ''));
     if (!temNome) corpo = corpo.map((r, i) => [`G${i + 1}`, ...r]);
     const Wc = Math.max(...corpo.map(r => r.length));
-    s.obs = limitar('obs', corpo.length); s.vars = limitar('vars', Wc - 1);
+    s.obs = exigirLimite('obs', corpo.length); s.vars = exigirLimite('vars', Wc - 1);
     const g = construir(m, s, null);
     if (cab) tab[0].slice(temNome ? 1 : 0).forEach((v, j) => { if (v && g.cab[1 + j] !== undefined) g.cab[1 + j] = v; });
     if (cab && temNome && tab[0][0]) g.cab[0] = tab[0][0];
@@ -3404,24 +3576,25 @@ function carregarTabela(texto, origem) {
   } else if (m === 'avulsa' || m === 'qui') {
     const cab = tab.length > 1 && tab[0].slice(1).some(ehTexto);
     let corpo = cab ? tab.slice(1) : tab;
-    const temNome = corpo.some(r => ehTexto(r[0] ?? ''));
+    const temNome = corpo.some(r => ehTexto(r[0] ?? '')) || (cab && /^(gen[oó]tipo|tratamento|amostra|indiv[ií]duo|identificador|id|classe|linha)$/i.test(tab[0][0] || ''));
     if (!temNome) corpo = corpo.map((r, i) => [m === 'avulsa' ? `T${i + 1}` : `${s.modo === 'aderencia' ? 'Classe' : 'Linha'} ${i + 1}`, ...r]);
     const Wc = Math.max(...corpo.map(r => r.length));
-    if (m === 'avulsa') s.trat = limitar('trat', corpo.length);
-    else { s.lin = limitar('lin', corpo.length); if (s.modo !== 'aderencia') s.col = limitar('col', Wc - 1); }
+    if ((m === 'avulsa' || s.modo === 'aderencia') && Wc > 3) throw new Error('Há colunas a mais que o módulo aceita.');
+    if (m === 'avulsa') s.trat = exigirLimite('trat', corpo.length);
+    else { s.lin = exigirLimite('lin', corpo.length); if (s.modo !== 'aderencia') s.col = exigirLimite('col', Wc - 1); }
     const g = construir(m, s, null);
     if (cab && m === 'qui' && s.modo !== 'aderencia') tab[0].slice(temNome ? 1 : 0).forEach((v, j) => { if (v && g.cab[1 + j] !== undefined) g.cab[1 + j] = v; });
     corpo.forEach((row, r) => { if (g.linhas[r]) g.linhas[r] = g.linhas[r].map((_, j) => row[j] ?? ''); });
     estado.grades[m] = g;
   } else {
     const cab = tab.length > 1 && tab[0].some(ehTexto), corpo = cab ? tab.slice(1) : tab;
-    if (m === 'descritiva' || m === 'correlacao') s.vars = limitar('vars', W);
-    if (m === 'naopar') s.grupos = limitar('grupos', W);
-    s.obs = limitar('obs', corpo.length);
+    if (m === 'descritiva' || m === 'correlacao') s.vars = exigirLimite('vars', W);
+    if (m === 'naopar') s.grupos = exigirLimite('grupos', W);
+    s.obs = exigirLimite('obs', corpo.length);
     const g = construir(m, s, null);
     if (cab) tab[0].forEach((v, j) => { if (v && j < g.cab.length) g.cab[j] = v; });
     corpo.forEach((row, r) => { if (g.linhas[r]) g.linhas[r] = g.linhas[r].map((_, j) => row[j] ?? ''); });
-    if (W > g.cab.length) avisos.push(`só as ${g.cab.length} primeiras colunas foram usadas`);
+    if (W > g.cab.length) throw new Error('Há colunas a mais que o módulo aceita.');
     estado.grades[m] = g;
   }
   empilhar(snap);
@@ -3439,34 +3612,66 @@ $('#arquivo').addEventListener('change', async e => {
     const ext = f.name.split('.').pop().toLowerCase();
     if (['xlsx', 'xls', 'ods', 'xlsm'].includes(ext)) {
       if (typeof XLSX === 'undefined') throw new Error('leitor de planilhas indisponível');
-      livro = XLSX.read(await f.arrayBuffer(), { type: 'array' });
-      const contaNum = n => abaParaTexto(n).split(/[\t\n]/).filter(ehNum).length;
-      const nomes = livro.SheetNames.filter(n => abaParaTexto(n).trim()).sort((a, b) => contaNum(b) - contaNum(a));
+      livro = XLSX.read(await f.arrayBuffer(), { type: 'array', cellNF: true });
+      // a aba com mais células preenchidas vem primeiro (a primeira aba costuma ser capa ou notas)
+      const preenchidas = n => Object.keys(livro.Sheets[n]).filter(k => k[0] !== '!' && livro.Sheets[n][k] && livro.Sheets[n][k].v !== '' && livro.Sheets[n][k].v != null).length;
+      const nomes = livro.SheetNames.filter(n => livro.Sheets[n]?.['!ref']).map((n, i) => [n, preenchidas(n), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map(x => x[0]);
       if (!nomes.length) throw new Error('a planilha está vazia');
       $('#selAba').innerHTML = nomes.map(n => `<option>${esc(n)}</option>`).join('');
       $('#abaSel').hidden = nomes.length < 2;
-      carregarTabela(abaParaTexto(nomes[0], true), 'arquivo');
+      if (!carregarTabela(abaParaTexto(nomes[0], true), 'arquivo')) return;
       toast(`Arquivo ${f.name} importado${nomes.length > 1 ? ` (aba ${nomes[0]}; escolha outra aba acima, se for o caso)` : ''}${notasImport.length ? '. ' + notasImport.join('; ') : ''}.`);
     } else {
       let t = await f.text();
-      if (!t.includes('\t') && !t.includes(';') && t.includes(',')) t = t.split(/\r?\n/).map(l => csvLinha(l).join('\t')).join('\n');
+      if (!t.includes('\t') && (ext==='csv' || t.includes(';'))) t=csvParaTSV(t);
       $('#abaSel').hidden = true;
-      carregarTabela(t, 'arquivo');
+      if (!carregarTabela(t, 'arquivo')) return;
       toast(`Arquivo ${f.name} importado`);
     }
   } catch (err) { toast('Não consegui ler o arquivo: ' + err.message); }
 });
-$('#selAba').addEventListener('change', e => { if (livro) { carregarTabela(abaParaTexto(e.target.value, true), 'arquivo'); if (notasImport.length) toast(notasImport.join('; ') + '.'); } });
-function csvLinha(l) { const out = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; }
+$('#selAba').addEventListener('change', e => { if (livro) { try { if (carregarTabela(abaParaTexto(e.target.value, true), 'arquivo') && notasImport.length) toast(notasImport.join('; ') + '.'); } catch(err) { status('Importação recusada: '+err.message,'erro'); } } });
+function csvParaTSV(t) {
+  t=String(t).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  let q=false, sem=0, virg=0;
+  for(const ch of t.split('\n')[0]){if(ch==='"')q=!q;else if(!q&&ch===';')sem++;else if(!q&&ch===',')virg++;}
+  const sep=sem?';':','; const rows=[];let row=[],v='',quoted=false,closed=false;
+  const campo=()=>{row.push(v);v='';closed=false;};const linha=()=>{campo();rows.push(row);row=[];};
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(quoted){if(c==='"'&&t[i+1]==='"'){v+='"';i++;}else if(c==='"'){quoted=false;closed=true;}else if(c==='\n'||c==='\t')throw new Error('CSV contém quebra de linha ou tabulação dentro de célula; normalize antes de importar.');else v+=c;}
+    else if(c===sep)campo();else if(c==='\n')linha();else if(c==='"'&&!v&&!closed)quoted=true;else if(closed){if(c!==' ')throw new Error('CSV malformado após aspas.');}else if(c==='"')throw new Error('Aspas inválidas no CSV.');else v+=c;
+  }
+  if(quoted)throw new Error('CSV com aspas não fechadas.');
+  if(row.length||v||closed)linha();
+  return rows.map(r=>r.join('\t')).join('\n');
+}
 let notasImport = [];
 function abaParaTexto(nome, registrar) {
   const ws = livro.Sheets[nome]; if (!ws) return '';
   // números já armazenados como números no Excel vão para a planilha com vírgula decimal e sem milhar,
   // para não serem reinterpretados como texto localizado
-  let linhas = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: false }).map(r => r.map(v => (v === null || v === undefined ? '' : typeof v === 'number' ? String(v).replace('.', ',') : String(v).trim())));
+  const faixa = XLSX.utils.decode_range(ws['!ref'] || 'A1');
+  if (faixa.e.r-faixa.s.r > 2001 || faixa.e.c-faixa.s.c > 63) throw new Error('A aba excede os limites de importação.');
+  const formatoExcel = v => String(v).replace('.', ',').replace(/(,\d{3})(?=e|$)/i,(_,g)=>g+'0');
+  let linhas = [];
+  for (let r=faixa.s.r;r<=faixa.e.r;r++) {
+    const row=[];
+    for(let c=faixa.s.c;c<=faixa.e.c;c++) {
+      const cel=ws[XLSX.utils.encode_cell({r,c})];
+      if (!cel) { row.push(''); continue; }
+      if (cel.t==='e' || (cel.f && cel.v == null)) throw new Error(`Célula ${XLSX.utils.encode_cell({r,c})} contém erro ou fórmula sem resultado armazenado.`);
+      const v=cel.v;
+      if (typeof v==='number' && cel.t==='n') {
+        const pct = cel.z && /(^|[^\\])%/.test(String(cel.z));
+        row.push(pct ? formatoExcel(v*100)+'%' : formatoExcel(v));
+      } else { if (/[\t\r\n]/.test(String(v ?? ''))) throw new Error('Célula com tabulação ou quebra de linha: normalize a tabela antes de importar.'); row.push(v == null ? '' : String(v).trim()); }
+    }
+    linhas.push(row);
+  }
   const notas = [];
   const pctCel = Object.keys(ws).filter(k => k[0] !== '!' && ws[k] && ws[k].t === 'n' && ws[k].z && String(ws[k].z).includes('%')).length;
-  if (pctCel) notas.push(`${pctCel} célula(s) com formato de porcentagem foram importadas pelo valor guardado no Excel (25% = 0,25)`);
+  if (pctCel) notas.push(`${pctCel} célula(s) com formato de porcentagem foram identificadas pelo formato do Excel; escolha a escala (porcentagem ou proporção) antes de calcular`);
   if (Object.keys(ws).some(k => k[0] !== '!' && ws[k] && ws[k].f)) notas.push('células com fórmula foram importadas pelo resultado calculado');
   linhas = linhas.filter(r => r.some(c => c !== ''));
   // descarta linhas de título no topo (uma única célula preenchida), informando
@@ -3511,7 +3716,7 @@ function campoHTML(c) {
   if (c.tipo === 'metodos') {
     const v = valorPadrao(c) || [];
     const chip = ([k, r]) => `<label class="chip"><input type="checkbox" name="op_metodos" value="${k}" ${v.includes(k) ? 'checked' : ''}>${esc(r)}</label>`;
-    const comp = [['tukey', 'Tukey'], ['duncan', 'Duncan'], ['snk', 'SNK'], ['t', 'Fisher LSD'], ['bonferroni', 'Bonferroni']];
+    const comp = [['tukey', 'Tukey'], ['duncan', 'Duncan'], ['snk', 'SNK'], ['lsd_protegido', 'Fisher LSD protegido'], ['t', 'Fisher LSD não protegido'], ['bonferroni', 'Bonferroni']];
     if (c.dunnett) comp.push(['dunnett', 'Dunnett']);
     return `<fieldset class="op" style="border:0;padding:0;margin:0 0 14px"><legend class="rot" style="font-weight:700;margin-bottom:6px">Testes de médias</legend>
       <div class="sub-rot">Comparações múltiplas</div><div class="ops-linha">${comp.map(chip).join('')}</div>
@@ -3579,6 +3784,8 @@ function abrirModulo() {
 
 // ---------- validação e leitura dos números ----------
 const sepModo = () => (estado.sep || {})[estado.mod] || 'auto';
+const escalaModo = () => (estado.escala || {})[estado.mod] || 'numerica';
+$('#selEscala').addEventListener('change', e => { (estado.escala ||= {})[estado.mod] = e.target.value; validar(); salvar(); });
 function celulasValor() {
   const g = grade(), Ee = E(), out = [];
   g.linhas.forEach((r, i) => r.forEach((v, j) => { if (Ee.cols[j] && Ee.cols[j].tipo === 'val') out.push({ i, j, v: v ?? '' }); }));
@@ -3588,6 +3795,32 @@ function interpretar() {
   const cel = celulasValor();
   const r = Motor.interpretarValores(cel.map(c => String(c.v)), sepModo());
   r.celulas = cel;
+  const escala = escalaModo();
+  r.escalaErro = null;
+  if (!r.conflito && !r.pergunta && !r.invalidos) {
+    if (r.pct && estado.mod === 'qui') r.escalaErro = 'O qui-quadrado exige frequências, não porcentagens. Informe as contagens observadas.';
+    else if (r.pct && escala === 'numerica') r.escalaErro = 'Há valores com %. Escolha porcentagem (0 a 100) ou proporção (0 a 1).';
+    if (escala !== 'numerica') {
+      const max = escala === 'percentual' ? 100 : 1;
+      // na mesma variável, valores com % e sem % (exceto zero) indicam escalas misturadas (25% e 0,3)
+      if (r.pct) {
+        const resp = r.valores.map((x, k) => ({ x, k })).filter(({ x, k }) => x.estado === 'ok' && (!(['regressao','avulsa'].includes(estado.mod)) || cel[k].j === 1));
+        const semPct = resp.filter(({ x }) => !x.pct && x.v !== 0);
+        if (semPct.length && resp.some(({ x }) => x.pct)) {
+          const ex1 = cel[resp.find(({ x }) => x.pct).k].v, ex2 = cel[semPct[0].k].v;
+          r.escalaErro = `Há valores com % e valores sem % na mesma variável (por exemplo, ${ex1} e ${ex2}). Padronize a coluna antes de calcular.`;
+        }
+      }
+      r.valores.forEach((x,k) => {
+        if (x.estado !== 'ok') return;
+        const resposta = !(['regressao','avulsa'].includes(estado.mod)) || cel[k].j === 1;
+        if (!resposta && x.pct) { r.escalaErro = 'Símbolo % em coluna que não é variável resposta. Normalize essa coluna antes de importar.'; return; }
+        if (!resposta) return;
+        if (x.pct && escala === 'proporcao') x.v /= 100;
+        if (x.v < 0 || x.v > max) r.escalaErro = `Valores incompatíveis com a escala selecionada (0 a ${max}). Confira a planilha.`;
+      });
+    }
+  }
   return r;
 }
 // Texto enviado ao motor: os valores já interpretados vão na forma canônica (ponto decimal, sem milhar),
@@ -3621,6 +3854,7 @@ function validar() {
   const ambiguos = it.valores.filter(x => x.estado === 'ambiguo').length;
   const preench = it.validos + it.invalidos + ambiguos;
   if ($('#selSep').value !== sepModo()) $('#selSep').value = sepModo();
+  $('#selEscala').value = escalaModo();
   $('#avisoPonto').hidden = true;
   podeCalcular = false;
   const fim = () => { desenharRegArea(); desenharDunnett(); };
@@ -3640,11 +3874,12 @@ function validar() {
     $('#avisoPonto').hidden = false;
     status(`${ambiguos} valor(es) ambíguo(s): o cálculo está bloqueado até você escolher o padrão.`, 'erro'); fatoresDetectados = null; fim(); return;
   }
+  if (it.escalaErro) { status(it.escalaErro, "erro"); fatoresDetectados = null; fim(); return; }
   const texto = textoDaGrade(it);
   const notas = [];
   const exMil = it.celulas.map((c, k) => [String(c.v).trim(), it.valores[k]]).filter(([t, x]) => x.estado === 'ok' && /\d[.,]\d{3}(?!\d)/.test(t) && Math.abs(x.v) >= 1000).slice(0, 2);
   if (exMil.length) notas.push(`Leitura com separador de milhar: ${exMil.map(([t, x]) => `${t} = ${x.v.toLocaleString('pt-BR')}`).join('; ')}.`);
-  if (it.pct) notas.push(`${it.pct} valor(es) com % foram lidos sem o símbolo (25% = 25).`);
+  if (escalaModo() !== 'numerica') notas.push(`Escala confirmada: ${escalaModo() === 'percentual' ? 'porcentagem (25% = 25)' : 'proporção (25% = 0,25)'}.`);
   try {
     const cfg = cfgAnova();
     if (cfg) {
@@ -3702,7 +3937,9 @@ function desenharRegArea() {
 // ---------- cálculo ----------
 function numBR(s) { const v = Motor.numeroBR(s); return Number.isFinite(v) ? v : NaN; }
 $('#btCalc').addEventListener('click', calcular);
+let ultimaAnova = null;
 function calcular() {
+  ultimaAnova = null; $("#btResiduos").hidden = true;
   aplicarEstruturaPendente();
   const m = estado.mod;
   guardarOpcoes();
@@ -3711,7 +3948,7 @@ function calcular() {
   const opc = { alpha: +(o.alpha || 0.05), metodos: o.metodos && o.metodos.length ? o.metodos : ['tukey'], transf: o.transf || 'nenhuma', dec: o.dec === undefined || o.dec === 'auto' ? 'auto' : +o.dec,
     virgula: o.virgula !== '0', ordenar: o.ordenar || 'original', regressao: o.regressao || {}, grauMax: o.grauMax || 3, desdobrar: o.desdobrar || 'auto', pares: !!o.pares,
     variavel: (o.variavel || '').trim(), controle: o.controle, dunnettAlt: o.dunnettAlt || 'bilateral', confianca: +(o.confianca || 0.95), alternativa: o.alternativa, modo: m === 'qui' ? st().modo : o.modo, spearman: o.spearman, grau: +(o.grau || 1), decAnova: 4,
-    modeloReg: o.modeloReg || 'sugerido', ajusteDunn: o.ajusteDunn || 'holm', parEstimados: numBR(o.parEstimados) || 0 };
+    escalaEntrada: escalaModo(), modeloReg: o.modeloReg || 'sugerido', ajusteDunn: o.ajusteDunn || 'holm', parEstimados: numBR(o.parEstimados) || 0 };
   let blocos;
   try {
     const g = grade(), Ee = E();
@@ -3721,15 +3958,15 @@ function calcular() {
     if (!podeCalcular) throw new Motor.StatError('Os dados ainda não estão prontos: ' + $('#status').textContent);
     const texto = textoDaGrade();
     const cfg = cfgAnova();
-    if (cfg) blocos = Motor.rodarANOVA(texto, cfg, opc).blocos;
-    else if (m === 'avulsa') blocos = Motor.comparacaoAvulsa(texto, { ...opc, QM: numBR(o.QM), gl: numBR(o.gl), r: numBR(o.r) });
+    if (cfg) { const r = Motor.rodarANOVA(texto,cfg,opc); blocos=r.blocos; ultimaAnova={an:r.an,opc}; }
+    else if (m === 'avulsa') blocos = Motor.comparacaoAvulsa(texto, { ...opc, temNomes:true, QM: numBR(o.QM), gl: numBR(o.gl), r: numBR(o.r) });
     else if (m === 'descritiva') blocos = Motor.descritiva(texto, opc);
     else if (m === 'testet') blocos = Motor.testeT(texto, { ...opc, mu0: numBR(o.mu0) || 0 });
-    else if (m === 'qui') blocos = Motor.quiQuadrado(texto, opc);
+    else if (m === 'qui') blocos = Motor.quiQuadrado(texto, { ...opc, temNomes:true });
     else if (m === 'correlacao') blocos = Motor.correlacao(texto, opc);
     else if (m === 'regressao') blocos = Motor.regressaoSimples(texto, opc);
     else if (m === 'naopar') blocos = Motor.naoParametrico(texto, opc);
-    else if (m === 'pca') blocos = Motor.componentesPrincipais(texto, { ...opc, matriz: o.matriz, ncomp: o.ncomp === 'auto' ? 0 : +o.ncomp });
+    else if (m === 'pca') blocos = Motor.componentesPrincipais(texto, { ...opc, temNomes:true, matriz: o.matriz, ncomp: o.ncomp === 'auto' ? 0 : +o.ncomp });
   } catch (e) {
     er.textContent = e instanceof Motor.StatError ? e.message : 'Não foi possível concluir o cálculo: ' + e.message + '. Confira os dados na planilha.';
     er.classList.add('on');
@@ -3737,6 +3974,7 @@ function calcular() {
     return;
   }
   renderizar(blocos, opc);
+  $("#btResiduos").hidden = !ultimaAnova;
   $('#relWrap').classList.add('on');
   $('#relWrap').classList.remove('desatualizado');
   $('#relWrap').dataset.mod = m;
@@ -4053,6 +4291,7 @@ async function htmlParaCopiar() {
   return clone.innerHTML;
 }
 $('#btCopiar').addEventListener('click', async () => {
+  if ($('#relWrap').classList.contains('desatualizado')) { toast('Recalcule antes de exportar.'); return; }
   const html = await htmlParaCopiar();
   const texto = $('#relatorio').innerText;
   try {
@@ -4066,7 +4305,23 @@ $('#btCopiar').addEventListener('click', async () => {
     if (ok) toast('Relatório copiado'); else { try { await navigator.clipboard.writeText(texto); toast('Copiado como texto simples'); } catch (e3) { toast('O navegador bloqueou a cópia. Selecione o relatório e use Ctrl+C.'); } }
   }
 });
+$('#btResiduos').addEventListener('click', async () => {
+  if (!ultimaAnova || $('#relWrap').classList.contains('desatualizado')) { toast('Recalcule antes de exportar.'); return; }
+  const {an,opc}=ultimaAnova, virg=opc.virgula, sep=virg?';':',';
+  const campo=v=>typeof v==='number' ? String(v).replace('.',virg?',':'.') : '"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
+  const ids=an.tipo==='dql'?['Linha','Coluna']:['Bloco ou repetição'];
+  const linhas=[['Versão','Delineamento','Transformação',...an.fatores.map(f=>f.nome),...ids,'Original','Observado (escala analisada)','Ajustado (escala analisada)',an.tipo==='subdividida'?'Resíduo subparcela (b)':'Resíduo']];
+  an.obs.forEach((o,i)=>linhas.push([Motor.VERSAO,an.delineamento,opc.transf,...o.lv.map((l,j)=>an.fatores[j].niveis[l]),...(an.tipo==='dql'?[o.linha,o.coluna]:[o.rep]),o.yo,o.y,an.ajustados[i],an.residuos[i]]));
+  if (an.tipo==='subdividida') {
+    const vistos=new Set(), par=[['Versão','Fator de parcela','Bloco ou repetição','Resíduo de média da parcela (a)']];
+    for(const o of an.obs) {const k=o.lv[0]+'|'+o.rep;if(!vistos.has(k)){par.push([Motor.VERSAO,an.fatores[0].niveis[o.lv[0]],o.rep,an.residuosA[vistos.size]]);vistos.add(k);}}
+    linhas.push([], ...par);
+  }
+  const csv='\uFEFF'+linhas.map(r=>r.map(campo).join(sep)).join('\r\n');
+  await baixar(new Blob([csv],{type:'text/csv;charset=utf-8'}),'residuos-agronostat.csv');
+});
 $('#btBaixarRel').addEventListener('click', async () => {
+  if ($('#relWrap').classList.contains('desatualizado')) { toast('Recalcule antes de exportar.'); return; }
   try {
     const corpo = await htmlParaCopiar();
     const doc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório AgronoStat</title><style>body{max-width:900px;margin:32px auto;padding:0 20px}img{max-width:100%;height:auto}</style></head><body>${corpo}</body></html>`;
@@ -4074,7 +4329,7 @@ $('#btBaixarRel').addEventListener('click', async () => {
     if (ok) toast('Relatório salvo: abra no navegador para imprimir ou no Word para editar');
   } catch (e) { toast('Não foi possível salvar aqui. Use Copiar relatório.'); }
 });
-$('#btImprimir').addEventListener('click', () => { try { window.print(); } catch (e) { toast('A impressão está bloqueada aqui. Abra o arquivo do programa no navegador.'); } });
+$('#btImprimir').addEventListener('click', () => { if ($('#relWrap').classList.contains('desatualizado')) { toast('Recalcule antes de imprimir.'); return; } try { window.print(); } catch (e) { toast('A impressão está bloqueada aqui. Abra o arquivo do programa no navegador.'); } });
 
 // ---------- cadastro de usuários ----------
 // Para ligar à planilha: crie um Formulário Google com as perguntas Nome, E-mail, Instituição, Vínculo e Novidades,
