@@ -22,6 +22,14 @@ html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.autoria{background:#143820;color:#dfe9da;font-size:13.5px;line-height:1.35;padding:4px max(3vw,16px);display:flex;align-items:center;gap:2px 14px;flex-wrap:wrap}
+.autoria .quem{flex:1 1 300px;margin:0;padding:5px 0}
+.autoria .quem b{color:#fff;font-weight:600}
+.autoria nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+.autoria a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;min-height:32px}
+.autoria a:hover{background:rgba(255,255,255,.12)}
+.autoria a:focus-visible{outline:2px solid var(--foco);outline-offset:1px}
+.autoria svg{flex:none}
 .topo{background:var(--folha);color:#fff;padding:14px max(3vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .marca svg{flex:none}
@@ -203,6 +211,8 @@ body.cad-aberto{overflow:hidden}
 .cad-teste{font-size:13px;color:var(--solo2);margin:8px 0 0}
 @media (max-width:1100px){.grade{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
+ .autoria .depto{display:none}
+ .autoria .rede-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .fatores{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
  .fatores .cabf{display:none}
  .fatores .lf,.fatores .nn{grid-column:1/-1}
@@ -219,7 +229,7 @@ body.cad-aberto{overflow:hidden}
  .r-tab td,.r-tab th{padding:4px 7px}
 }
 @media print{
- .topo,nav.menu,.painel,.rel-barra,.aviso-moldura,.fig-bts,footer,.toast,.sobre{display:none!important}
+ .autoria,.topo,nav.menu,.painel,.rel-barra,.aviso-moldura,.fig-bts,footer,.toast,.sobre{display:none!important}
  .app{display:block}main{padding:0}
  .rel-wrap{display:block!important;margin:0}
  .papel{box-shadow:none;padding:0;max-width:none}
@@ -230,6 +240,14 @@ body.cad-aberto{overflow:hidden}
 </style>
 </head>
 <body>
+<div class="autoria">
+  <p class="quem">Desenvolvido por <b>Prof. Dr. André Ricardo Zeist</b><span class="depto">, Departamento de Produção Vegetal</span>, ESALQ/USP</p>
+  <nav aria-label="Contato do autor">
+    <a href="mailto:andrezeist@usp.br?subject=AgronoStat" title="Enviar e-mail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>andrezeist@usp.br</span></a>
+    <a href="https://www.linkedin.com/in/professorandrezeist/" target="_blank" rel="noopener" title="LinkedIn do Prof. André Zeist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span class="rede-txt">LinkedIn</span></a>
+    <a href="https://www.instagram.com/professorandrezeist/" target="_blank" rel="noopener" title="Instagram @professorandrezeist"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg><span class="rede-txt">Instagram</span></a>
+  </nav>
+</div>
 <header class="topo">
   <a class="marca" href="#" aria-label="AgronoStat, início">
     <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="9" fill="#2f6b3f"/><rect x="8" y="24" width="6" height="11" rx="1" fill="#dcebd3"/><rect x="18" y="18" width="6" height="17" rx="1" fill="#dcebd3"/><rect x="28" y="27" width="6" height="8" rx="1" fill="#dcebd3"/><path d="M21 18c0-6 3-9 9-10-0.5 6-3.5 9-9 10z" fill="#e0a64f"/><path d="M21 17c-0.5-4.5-3-7-7.5-7.5 0.3 4.6 2.8 7.1 7.5 7.5z" fill="#9fd08a"/></svg>
@@ -329,7 +347,7 @@ body.cad-aberto{overflow:hidden}
     </section>
   </main>
 </div>
-<footer>AgronoStat: os cálculos rodam no seu navegador e os dados dos experimentos não saem do seu computador. Dedicado ao prof. Francisco de Assis Santos e Silva (UFCG), criador do Assistat.</footer>
+<footer>Dedicado ao prof. Francisco de Assis Santos e Silva (UFCG), criador do Assistat.<br>Prof. Dr. André Ricardo Zeist, Departamento de Produção Vegetal, ESALQ/USP. Contato: <a href="mailto:andrezeist@usp.br?subject=AgronoStat">andrezeist@usp.br</a>.</footer>
 <div class="toast" id="toast" role="status"></div>
 <div class="cadastro" id="cadastro" hidden></div>
 
